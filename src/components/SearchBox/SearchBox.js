@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Cookies from "js-cookie";
+import { readRegion } from "@/utils/region";
 import axios from "../../axios";
 
 import { FiSearch } from "react-icons/fi";
@@ -27,7 +27,7 @@ const SearchBox = (props) => {
   const style = {
     opacity: showResults ? "1" : "0",
     visibility: showResults ? "visible" : "hidden",
-    top: showResults ? "9px" : "0",
+    transform: showResults ? "translateY(0)" : "translateY(-6px)",
   };
 
   const hideSearchResults = () => {
@@ -78,9 +78,9 @@ const SearchBox = (props) => {
       setKeyword("");
     }
 
-    const regionObj = Cookies.get("region");
+    const regionObj = readRegion();
     if (regionObj) {
-      const region = JSON.parse(regionObj);
+      const region = regionObj;
       setRegion(region.id);
     }
   }, [search]);

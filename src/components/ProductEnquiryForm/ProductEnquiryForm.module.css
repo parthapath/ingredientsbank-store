@@ -1,22 +1,80 @@
-.ProductEnquiryForm .FormBody {
-  height: 390px;
+/* The grid in main.css sizes its own rows — a fixed height here squashed
+   them and made the textarea overlap the row below. */
+
+.FormBody > div:nth-child(3),
+.FormBody > div:nth-child(6) {
+  grid-column: 1 / -1;
 }
 
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 768px) {
-  .ProductEnquiryForm .FormBody {
-    height: auto;
-    min-height: 300px;
-  }
+/* Description sits on its own row, so it can afford the height */
+.FormBody > div:nth-child(3) textarea {
+  min-height: 132px;
 }
 
-@media (max-width: 480px) {
-  .ProductEnquiryForm .FormBody {
-    min-height: 250px;
-  }
+/* The upload control is a single horizontal strip — it needs no filler space */
+.FormBody > div:nth-child(6) {
+  min-height: 0;
+}
+
+/* Shown when the enquiry starts from a product page */
+.ProductBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--brand-100);
+  border-radius: var(--r-sm);
+  background: var(--brand-50);
+}
+
+.ProductBanner > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--brand-500);
+}
+
+.ProductBanner div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ProductBanner span {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.ProductBanner strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.ProductBanner em {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.SuccessMsg p {
+  padding: 16px 18px;
+  margin: 0;
+  border: 1px solid rgba(14, 138, 99, 0.24);
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+  color: var(--accent-700);
+  font-weight: 550;
+  line-height: 1.65;
+}
+
+.ContinueBtn {
+  margin-top: 18px;
 }

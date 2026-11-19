@@ -58,6 +58,7 @@ const NewsLetterForm = () => {
                 type="text"
                 label=""
                 name="email"
+                placeholder="Work email"
               />
             </div>
 

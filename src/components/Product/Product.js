@@ -2,8 +2,9 @@
 import React from "react";
 import { useDispatch } from "react-redux";
 import Link from "next/link";
-import Cookies from "js-cookie";
+import { readRegion } from "@/utils/region";
 import Image from "next/image";
+import { LuLock, LuArrowRight } from "react-icons/lu";
 
 import { openSignInModal } from "@/redux/features/SignIn/SignInSlice";
 
@@ -12,47 +13,59 @@ import styles from "./Product.module.css";
 const Product = ({ product, isAuthenticated }) => {
   const dispatch = useDispatch();
 
-  const regionObj = Cookies.get("region");
+  const regionObj = readRegion();
   let regionId = 5;
   if (regionObj) {
-    const region = JSON.parse(regionObj);
+    const region = regionObj;
     regionId = region.id;
   }
 
+  const href = `/products/${product.id}?region=${regionId}`;
+
   return (
-    <div className={styles.Product} key={product.id}>
-      <div className={styles.Image}>
-        <Link href={`/products/${product.id}?region=${regionId}`}>
-          <Image
-            src={product.images[0].url}
-            width={200}
-            height={250}
-            alt={product.name}
-            loading="lazy"
-          />
-        </Link>
-      </div>
-      <div className={styles.Desc}>
+    <article className={styles.Product}>
+      <Link href={href} className={styles.Image} tabIndex={-1} aria-hidden="true">
+        <Image
+          src={product.images[0].url}
+          width={360}
+          height={360}
+          alt=""
+          loading="lazy"
+        />
+      </Link>
+
+      <div className={styles.Body}>
         <div className={styles.Name}>
           <h3>
-            <Link href={`/products/${product.id}?region=${regionId}`}>
+            <Link href={href}>
+              <span className={styles.Stretch} />
               {product.name}
             </Link>
           </h3>
-          <h4>{product.alternate_name}</h4>
+          {product.alternate_name ? <p>{product.alternate_name}</p> : null}
         </div>
 
-        {!isAuthenticated ? (
-          <div className={styles.Login}>
-            <span onClick={() => dispatch(openSignInModal(true))}>
-              Login to See Price
+        <div className={styles.Foot}>
+          {!isAuthenticated ? (
+            <button
+              type="button"
+              className={styles.Login}
+              onClick={() => dispatch(openSignInModal(true))}
+            >
+              <LuLock aria-hidden="true" />
+              Sign in for price
+            </button>
+          ) : (
+            <span className={styles.Price}>
+              {product.price} <small>/ kg</small>
             </span>
-          </div>
-        ) : (
-          <div>{product.price} / kg</div>
-        )}
+          )}
+          <span className={styles.Go} aria-hidden="true">
+            <LuArrowRight />
+          </span>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 

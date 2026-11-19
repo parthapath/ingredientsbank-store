@@ -86,7 +86,7 @@ const AddressessPage = () => {
 
   return (
     <>
-      <title>My Addressess - Ingredients Bank</title>
+      <title>My Addressess | Ingredients Bank</title>
       <div className={["page-wrapper", styles.Addressess].join(" ")}>
         <div className={["container", styles.Container].join(" ")}>
           <SideMenu />

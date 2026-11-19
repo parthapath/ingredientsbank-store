@@ -63,6 +63,7 @@ const PasswordStrength = (props) => {
       <label htmlFor={name} className="control-label">
         {label}
       </label>
+      <div className={styles.Field}>
       <Field
         className={styles.FormControl}
         type={showHidePassword ? "text" : "password"}
@@ -87,6 +88,7 @@ const PasswordStrength = (props) => {
           <IoEyeOff />
         </span>
       )}
+      </div>
       <ErrorMessage name={name} component={ErrorMsg} />
       <div
         className={styles.PasswordStrength}

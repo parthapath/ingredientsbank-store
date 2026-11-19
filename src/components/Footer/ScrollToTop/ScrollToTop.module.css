@@ -1,17 +1,33 @@
 .ScrollToTop {
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.ScrollToTop:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
 }
 
 .ScrollToTop svg {
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
-  transition: all ease-in 0.2s;
+  width: 15px;
+  height: 15px;
+  transition: transform var(--t-base) var(--ease-out);
 }
 
 .ScrollToTop:hover svg {
-  top: -2px;
-  position: relative;
+  transform: translateY(-2px);
 }

@@ -1,288 +1,260 @@
 .Footer {
-  color: #fff;
-  background-color: #0A0A5F;
+  position: relative;
+  color: rgba(255, 255, 255, 0.68);
+  background: var(--brand-950);
+  background-image: radial-gradient(
+      900px 420px at 12% -10%,
+      rgba(22, 76, 233, 0.32),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 360px at 92% 0%,
+      rgba(18, 161, 119, 0.16),
+      transparent 62%
+    );
+  font-size: var(--fs-sm);
 }
 
-.Footer .ContentWrapper {
-  padding: 20px 15px 40px;
-  margin: 0 -10px;
-  display: flex;
+.Top {
+  padding: clamp(48px, 5vw, 76px) 0 clamp(36px, 4vw, 56px);
 }
 
-.Footer .ContentWrapper > div {
-  padding: 0;
-  flex-grow: 1;
+.Grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.78fr)) minmax(
+      0,
+      1fr
+    ) minmax(0, 1.45fr);
+  gap: clamp(20px, 2.4vw, 40px);
 }
 
 .Footer h4 {
-  font-size: 18px;
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .Footer a {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.Footer a:hover {
   color: #fff;
 }
 
-.About {
-  margin-top: 20px;
+/* Brand column */
+
+.Logo {
+  display: inline-flex;
+  margin-bottom: 20px;
 }
 
-.Footer .Menu ul li + li {
-  margin-top: 20px;
+.Logo img {
+  width: auto;
+  height: 44px;
 }
 
-.Footer .Menu ul li a {
-  font-size: 14px;
+.About p {
+  max-width: 38ch;
+  margin: 0 0 24px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.Contact div + div {
-  margin-top: 20px;
+.Certificates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-.Contact span {
-  margin-top: 10px;
-  display: block;
+.Certificates li {
+  height: 44px;
+  padding: 6px 10px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: #fff;
+  opacity: 0.86;
+  transition: opacity var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
 }
 
-.Contact span.Title {
-  font-weight: 600;
+.Certificates li:hover {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
-.Contact .ContactNo span + span {
-  margin-top: 5px;
+.Certificates img {
+  width: auto;
+  max-height: 30px;
+  object-fit: contain;
 }
+
+/* Link columns */
+
+.Menu ul li + li,
+.Contact ul li + li {
+  margin-top: 12px;
+}
+
+.Menu ul li a {
+  font-size: var(--fs-body);
+}
+
+.Contact ul li a,
+.Regions {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--fs-body);
+}
+
+.Contact svg,
+.Regions svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  opacity: 0.5;
+}
+
+.Regions {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Newsletter */
+
+.NewsLetter p {
+  margin: 0 0 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Legal bar */
 
 .Terms {
-  padding: 30px 0;
-  display: flex;
-  justify-content: center;
-  border-top: 1px dotted #FFF0AB;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.Terms > div {
+.TermsInner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
 }
 
 .Terms ul {
-  margin: 0 -20px;
   display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
 }
 
 .Terms ul li {
-  padding-right: 20px;
-  display: flex;
-  align-items: center;
-  font-size: 12px;
+  position: relative;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .Terms ul li + li::before {
   content: "";
-  display: block;
+  position: absolute;
+  left: -12px;
+  top: 50%;
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%);
 }
 
 .Terms ul li a {
-  margin-left: 20px;
+  font-size: var(--fs-xs);
 }
 
-.SocialMedia {
-  margin-top: 30px;
-}
-
-.SocialMedia ul {
+.TermsRight {
   display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
-.SocialMedia ul li {
-  margin: 0 10px;
+.Trademark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.SocialMedia ul li svg {
-  font-size: 20px;
+.Trademark svg {
+  width: 13px;
+  height: 13px;
 }
 
-.NewsLetter p {
-  margin-bottom: 0;
-}
-
-.FormWrapper form {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
 
 @media (max-width: 1200px) {
-  .Footer .ContentWrapper {
-    flex-wrap: wrap;
-    margin: 0 -5px;
+  .Grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 40px;
   }
 
-  .Footer .ContentWrapper > div {
-    width: 50%;
-    padding: 15px 5px;
-  }
-
-  .Footer h4 {
-    font-size: 16px;
+  .NewsLetter {
+    grid-column: span 2;
   }
 }
 
-@media (max-width: 992px) {
-  .Footer .ContentWrapper {
-    flex-direction: column;
-    padding: 20px 0 30px;
-    margin: 0;
+@media (max-width: 860px) {
+  .Grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .Footer .ContentWrapper > div {
-    width: 100%;
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  .About,
+  .NewsLetter {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .Grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .Footer .ContentWrapper > div:last-child {
-    border-bottom: none;
+  .About,
+  .NewsLetter {
+    grid-column: span 1;
   }
 
   .Footer h4 {
-    font-size: 16px;
+    margin-bottom: 14px;
   }
 
-  .About {
-    margin-top: 10px;
-  }
-
-  .Terms {
-    padding: 20px 0;
-  }
-
-  .Terms > div {
+  .TermsInner {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .Terms ul {
-    margin: 0;
     flex-direction: column;
-    align-items: center;
-  }
-
-  .Terms ul li {
-    padding-right: 0;
-    margin-top: 10px;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .Terms ul li + li::before {
     display: none;
   }
 
-  .Terms ul li a {
-    margin-left: 0;
-  }
-
-  .SocialMedia {
-    margin-top: 20px;
-  }
-
-  .SocialMedia ul {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 768px) {
-  .Footer .ContentWrapper {
-    flex-direction: column;
-    padding: 20px 0 30px;
-    margin: 0;
-  }
-
-  .Footer .ContentWrapper > div {
+  .TermsRight {
     width: 100%;
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .Footer .ContentWrapper > div:last-child {
-    border-bottom: none;
-  }
-
-  .About {
-    margin-top: 10px;
-  }
-
-  .Footer .Menu ul li + li {
-    margin-top: 15px;
-  }
-
-  .Terms {
-    padding: 20px 0;
-  }
-
-  .Terms > div {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .Terms ul {
-    margin: 0;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .Terms ul li {
-    padding-right: 0;
-    margin-top: 10px;
-  }
-
-  .Terms ul li + li::before {
-    display: none;
-  }
-
-  .Terms ul li a {
-    margin-left: 0;
-  }
-
-  .SocialMedia {
-    margin-top: 20px;
-  }
-
-  .SocialMedia ul {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .Footer .ContentWrapper {
-    padding: 15px 0 20px;
-  }
-
-  .Footer h4 {
-    font-size: 15px;
-  }
-
-  .Footer .Menu ul li a {
-    font-size: 13px;
-  }
-
-  .Contact div + div {
-    margin-top: 15px;
-  }
-
-  .Terms {
-    padding: 15px 0;
-  }
-
-  .Terms ul li {
-    font-size: 11px;
+    justify-content: space-between;
   }
 }

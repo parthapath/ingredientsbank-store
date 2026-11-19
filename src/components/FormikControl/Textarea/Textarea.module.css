@@ -1,26 +1,30 @@
 .FormControl {
   width: 100%;
-  padding: 0 10px;
-  margin-top: 8px;
-  border-radius: 4px;
-  border: 1px solid hsl(0, 0%, 80%);
-  background-color: #fff;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface);
+  color: var(--ink);
   font-weight: 500;
-  resize: none;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
 }
 
-.FormControl:focus,
-.FormControl:active,
-.FormControl:hover {
-  outline: none;
-  box-shadow: none;
+.FormControl::placeholder {
+  color: var(--ink-4);
+  font-weight: 400;
 }
 
 .FormControl:hover {
-  border-color: hsl(0, 0%, 60%);
+  border-color: var(--ink-4);
 }
 
 .FormControl:focus,
 .FormControl:active {
-  border-color: #2684ff;
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: var(--ring);
 }

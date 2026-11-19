@@ -1,16 +1,54 @@
-.FormContainer {
-    width: 420px;
-    max-width: 100%;
+/* Standalone auth page — a single centred card */
+
+.Account {
+  background: var(--surface-2);
 }
 
-/* Responsive Styles */
+.Container {
+  display: flex;
+  justify-content: center;
+}
 
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
+.Content {
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(26px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--sh-sm);
+  text-align: center;
+}
 
-@media (max-width: 480px) {
-  .FormContainer {
-    width: 100%;
-  }
+.PageHeader h1 {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+
+.PageContent {
+  margin-top: 20px;
+}
+
+.Notes {
+  padding: 16px 20px;
+  border: 1px solid rgba(14, 138, 99, 0.24);
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+}
+
+.Notes p {
+  margin: 0;
+  color: var(--accent-700);
+  font-weight: 550;
+}
+
+.FormContainer {
+  width: 100%;
+  max-width: 100%;
+}
+
+.Actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
 }

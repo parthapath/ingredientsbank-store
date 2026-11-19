@@ -3,24 +3,25 @@
 }
 
 .Checkbox {
-  display: block;
+  display: flex;
+  align-items: center;
   position: relative;
-  padding-left: 25px;
+  padding-left: 27px;
+  min-height: 20px;
   cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 }
 
 .Checkbox .ControlLabel {
   margin: 0;
   padding: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
 }
 
 .Checkbox input {
-  margin-right: 10px;
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -30,37 +31,45 @@
 
 .Checkbox .Checkmark {
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 0;
-  height: 16px;
-  width: 16px;
-  border-radius: 2px;
-  border: 1px solid #0A0A5F;
-  background-color: transparent;
+  transform: translateY(-50%);
+  height: 18px;
+  width: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--line-2);
+  background-color: var(--surface);
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.Checkbox:hover .Checkmark {
+  border-color: var(--brand-400);
 }
 
 .Checkbox input:checked ~ .Checkmark {
-  background-color: #0A0A5F;
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.Checkbox input:focus-visible ~ .Checkmark {
+  box-shadow: var(--ring);
 }
 
 .Checkbox .Checkmark:after {
   content: "";
   position: absolute;
   display: none;
+  left: 5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8.5px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .Checkbox input:checked ~ .Checkmark:after {
   display: block;
-}
-
-.Checkbox .Checkmark:after {
-  left: 4px;
-  top: 1px;
-  width: 4px;
-  height: 8px;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  -webkit-transform: rotate(45deg);
-  -ms-transform: rotate(45deg);
-  transform: rotate(45deg);
 }

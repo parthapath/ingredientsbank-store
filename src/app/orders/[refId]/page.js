@@ -17,6 +17,7 @@ const OrderDetails = () => {
   const params = useParams();
 
   const [order, setOrder] = useState(null);
+  const [notFound, setNotFound] = useState(false);
   const [cancelSuccess, setCancelSuccess] = useState(false);
 
   const fetchOrder = useCallback(() => {
@@ -25,7 +26,10 @@ const OrderDetails = () => {
       .then((response) => {
         setOrder(response.data);
       })
-      .catch(() => {});
+      .catch(() => {
+        // Orders are only shown to the account that placed them
+        setNotFound(true);
+      });
   }, [params]);
 
   useEffect(() => {
@@ -34,7 +38,7 @@ const OrderDetails = () => {
 
   return (
     <>
-      <title>Order Details - Ingredients Bank</title>
+      <title>Order Details | Ingredients Bank</title>
       <div className={["page-wrapper", styles.OrdersWrapper].join(" ")}>
         <div className={["container", styles.Container].join(" ")}>
           <SideMenu />
@@ -133,6 +137,11 @@ const OrderDetails = () => {
                     </div>
                   ) : null}
                 </>
+              ) : notFound ? (
+                <div className={styles.NotFound}>
+                  <p>We couldn&apos;t find this order in your account.</p>
+                  <Link href="/orders">Back to My Orders</Link>
+                </div>
               ) : null}
             </div>
           </div>

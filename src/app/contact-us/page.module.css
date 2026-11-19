@@ -1,109 +1,132 @@
-.Content {
-  display: flex;
+.ContactUs h1 {
+  margin: 0 0 12px;
+  font-size: var(--fs-h1);
 }
+
+.ContactUs > :global(.container) > h1 + p {
+  max-width: 60ch;
+  color: var(--ink-3);
+  font-size: var(--fs-lead);
+}
+
+.Content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+/* ---------------- Offices ---------------- */
 
 .ContentLeft {
-  width: 60%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.ContentRight {
-  width: 40%;
+.Contact {
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
 }
 
-.ContentRight h2 {
-  margin-top: 0;
-}
-
-.ContactUs h1 {
-  margin-bottom: 50px;
+.Contact:hover {
+  border-color: var(--brand-200);
+  box-shadow: var(--sh-md);
 }
 
 .Contact + .Contact {
-  margin-top: 70px;
+  margin-top: 0;
 }
 
 .Contact img {
-  width: 50px;
+  width: 38px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: var(--sh-xs);
 }
 
 .Contact h3 {
-  margin: 5px 0;
+  margin: 14px 0 4px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--brand-600);
 }
 
 .Contact h4 {
-  margin-bottom: 5px;
-  font-size: 16px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
 .Contact p {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+/* ---------------- Form ---------------- */
+
+.ContentRight {
+  padding: clamp(24px, 2.6vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  position: sticky;
+  top: calc(var(--navbar-h) + 24px);
+}
+
+.ContentRight h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-h3);
 }
 
 .Notes {
-  padding: 20px;
-  margin-top: 30px 12px 0;
-  background-color: #fff7ea;
-  border-top: 5px solid #3E9538;
+  padding: 18px 20px;
+  margin: 0;
+  border: 1px solid rgba(14, 138, 99, 0.24);
+  border-radius: var(--r-sm);
+  background-color: var(--success-bg);
+}
+
+.Notes p {
+  margin: 0;
+  color: var(--accent-700);
+  font-weight: 550;
+  line-height: 1.65;
 }
 
 .FormActions {
-  display: block !important;
+  display: flex !important;
 }
 
 .FormActions button {
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
-/* Responsive Styles */
-
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE
    ============================================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .Content {
-    flex-direction: column;
-  }
-
-  .ContentLeft {
-    width: 100%;
-    margin-bottom: 30px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ContentRight {
-    width: 100%;
-  }
-
-  .ContactUs h1 {
-    margin-bottom: 30px;
-  }
-
-  .Contact + .Contact {
-    margin-top: 40px;
+    position: static;
   }
 }
 
-@media (max-width: 480px) {
-  .ContactUs h1 {
-    margin-bottom: 20px;
-    font-size: 22px;
-  }
-
-  .Contact + .Contact {
-    margin-top: 30px;
-  }
-
-  .Contact h3 {
-    font-size: 14px;
-  }
-
-  .Contact h4 {
-    font-size: 14px;
-  }
-
-  .Notes {
-    padding: 15px;
-    font-size: 13px;
+@media (max-width: 600px) {
+  .ContentLeft {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,118 +1,113 @@
 .Category {
-  width: 230px;
-  height: 290px;
   position: relative;
-  border-radius: 4px;
+  display: block;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--brand-950);
+  box-shadow: var(--sh-sm);
+  transition: transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
 }
 
-.Category .Image img {
+.Category:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-lg);
+}
+
+.Image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.Image img {
   width: 100%;
-  transition: all ease 0.3s;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
 }
 
-.Category .Image:hover img {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+.Category:hover .Image img {
+  transform: scale(1.06);
 }
 
-.Category .Desc {
-  width: 100%;
-  height: 40px;
-  padding-top: 10px;
+.Scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 46, 0.92) 0%,
+    rgba(5, 5, 46, 0.55) 34%,
+    rgba(5, 5, 46, 0.06) 68%,
+    transparent 100%
+  );
+  transition: opacity var(--t-base) var(--ease-out);
 }
 
-.Category .Desc div {
-  width: 100%;
-  padding: 12px;
+.Category:hover .Scrim {
+  opacity: 0.88;
 }
 
-.Category .Desc h3 {
-  margin: 0 0 10px;
-}
-
-.Category .Desc a {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
+.Desc {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px;
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.Category .Desc a svg {
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
-  position: relative;
-  right: 0;
-  transition: all ease 0.3s;
+.Desc h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: #fff;
 }
 
-.Category .Desc a:hover svg {
-  right: -5px;
+.Arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transform: translateY(4px);
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
 }
 
-.Category .Desc p {
-  margin-top: 7px;
-  font-size: 14px;
+.Arrow svg {
+  width: 16px;
+  height: 16px;
 }
 
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 1200px) {
-  .Category {
-    width: calc(25% - 8px);
-    height: auto;
-    margin-bottom: 24px;
-  }
+.Category:hover .Arrow {
+  opacity: 1;
+  transform: translateY(0);
+  background: #fff;
+  color: var(--brand-900);
 }
 
-@media (max-width: 992px) {
-  .Category {
-    width: calc(33.33% - 8px);
-  }
-}
-
-@media (max-width: 768px) {
-  .Category {
-    width: calc(50% - 8px);
-    height: auto;
-  }
-
-  .Category .Image img {
-    width: 100%;
-    height: auto;
-  }
-
-  .Category .Desc {
-    height: auto;
-  }
-
-  .Category .Desc a {
-    font-size: 13px;
+@media (hover: none) {
+  .Arrow {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (max-width: 480px) {
-  .Category {
-    width: calc(50% - 8px);
+  .Desc {
+    padding: 14px;
   }
 
-  .Category .Desc a {
-    font-size: 12px;
-  }
-
-  .Category .Desc p {
-    font-size: 12px;
-  }
-
-  .Category .Desc div {
-    padding: 8px;
-  }
-
-  .Category .Desc h3 {
-    margin: 0 0 5px;
-    font-size: 13px;
+  .Desc h3 {
+    font-size: 0.9375rem;
   }
 }

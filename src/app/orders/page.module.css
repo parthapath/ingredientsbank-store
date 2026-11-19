@@ -1,18 +1,21 @@
 .OrdersWrapper {
-  background-color: #f1f3f6;
+  background-color: var(--surface-2);
 }
 
 .Container {
   display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .Content {
   width: 100%;
-  padding: 20px;
-  margin-left: 20px;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
   background-color: #fff;
-  border-radius: 3px;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
 }
 
 .PageHeader {
@@ -35,29 +38,29 @@
 }
 
 .Orders a:hover {
-  color: #222;
-  box-shadow: 0px 4px 6px #00000012;
+  color: var(--ink);
+  box-shadow: var(--sh-md);
 }
 
 .Order {
-  border-radius: 3px;
-  border: 1px solid #f0f0f0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
 }
 
 .Orders a:hover .Order {
-  border: 1px solid #fff7ea;
+  border: 1px solid var(--brand-50);
 }
 
 .Overview {
   padding: 5px 10px;
   display: flex;
   justify-content: space-between;
-  background-color: #f0f0f0;
+  background-color: var(--line);
   transition: all ease 0.3s;
 }
 
 .Orders a:hover .Overview {
-  background-color: #0A0A5F;
+  background-color: var(--brand-900);
   color: #fff;
 }
 
@@ -85,7 +88,7 @@
 
 .OrderDetails img {
   width: 110px;
-  border-radius: 3px;
+  border-radius: var(--r-sm);
 }
 
 .OrderDetails h2 {
@@ -227,4 +230,101 @@
   .shippingNo div:first-child {
     width: 120px;
   }
+}
+
+
+/* --- Design-system refinements --- */
+
+.Content h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.PageHeader {
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.Orders a + a {
+  margin-top: 16px;
+}
+
+.Order {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color var(--t-base) var(--ease-out);
+}
+
+.Orders a:hover {
+  box-shadow: var(--sh-md);
+}
+
+.Overview {
+  padding: 12px 16px;
+  background-color: var(--surface-2);
+  font-size: var(--fs-sm);
+}
+
+.Overview span {
+  width: 120px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.Orders a:hover .Overview {
+  background-color: var(--brand-900);
+  color: #fff;
+}
+
+.Orders a:hover .Overview span {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.OrderDetails {
+  padding: 16px;
+}
+
+.OrderDetails img {
+  width: 96px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+}
+
+.OrderDetails h2 {
+  font-size: 1.0625rem;
+}
+
+.OrderDetails h3 {
+  margin-bottom: 14px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+
+.Details span,
+.shippingNo div:first-child {
+  color: var(--ink-3);
+}
+
+/* The whole order card is a link — keep its content in body colours */
+.Orders a,
+.Orders a:hover {
+  color: var(--ink-2);
+}
+
+.Orders a h2 {
+  color: var(--ink);
+}
+
+.ShippingAddress > div:first-child {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-4);
 }

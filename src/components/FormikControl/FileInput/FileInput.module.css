@@ -4,34 +4,68 @@
 
 .UploadInput {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+
+.UploadInput:hover {
+  border-color: var(--brand-400);
 }
 
 .UploadInput .Content {
-  width: 90%;
-  padding-right: 10px;
-  font-size: 12px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--ink-3);
   overflow-x: hidden;
 }
 
 .UploadInput span {
-  margin-right: 10px;
+  margin-right: 12px;
   display: inline-block;
-  color: #5dc900;
+  color: var(--brand-600);
+  font-weight: 600;
   text-decoration: underline;
-  cursor: default;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
-.UploadInput img {
-  width: 32px;
-}
-
-.Horizonal {
-  min-height: 80px !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+.UploadInput span:hover {
+  color: var(--brand-500);
 }
 
 .UploadBtn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
   cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.UploadBtn:hover {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+}
+
+.UploadInput img {
+  width: 18px;
+  cursor: pointer;
+}
+
+.Horizonal {
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }

@@ -4,7 +4,7 @@ import customFetch from "@/utils/fetch.util";
 import SideMenu from "@/components/SideMenu/SideMenu";
 
 export const metadata = {
-  title: `My Profile - ${process.env.APP_NAME}`,
+  title: "My Profile",
 };
 
 const account = async () => {

@@ -1,39 +1,33 @@
 .Breadcrumb {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 .Breadcrumb ul {
   list-style-type: none;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
+}
+
+.Breadcrumb li {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .Breadcrumb li + li::before {
   display: inline-block;
-  padding-right: 0.5rem;
-  padding-left: 0.5rem;
-  color: #999;
+  padding: 0 8px;
+  color: var(--ink-4);
   content: "/";
+  font-weight: 400;
 }
 
 .Breadcrumb li a {
-  color: #777;
+  color: var(--ink-3);
+  font-weight: 500;
 }
 
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 480px) {
-  .Breadcrumb {
-    font-size: 11px;
-  }
-
-  .Breadcrumb li + li::before {
-    padding-right: 0.3rem;
-    padding-left: 0.3rem;
-  }
+.Breadcrumb li a:hover {
+  color: var(--brand-600);
 }

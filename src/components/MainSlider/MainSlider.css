@@ -1,18 +1,28 @@
-.SwiperSlider .swiper-button-prev,
-.SwiperSlider .swiper-button-next {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background-color: #f2f3f4;
-  color: #999;
-  transition: all 0.2s ease-out;
+.SwiperSlider {
+  --swiper-theme-color: var(--brand-900);
+}
+
+.SwiperSlider img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .SwiperSlider .swiper-button-prev,
 .SwiperSlider .swiper-button-next {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--brand-900);
+  box-shadow: var(--sh-md);
   visibility: hidden;
   opacity: 0;
-  transition: all 0.2s ease-out;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .SwiperSlider:hover .swiper-button-prev,
@@ -23,64 +33,46 @@
 
 .SwiperSlider .swiper-button-prev.swiper-button-disabled,
 .SwiperSlider .swiper-button-next.swiper-button-disabled {
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 .SwiperSlider .swiper-button-prev::after,
 .SwiperSlider .swiper-button-next::after {
-  font-size: 20px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .SwiperSlider .swiper-button-prev:hover,
 .SwiperSlider .swiper-button-next:hover {
-  background-color: #0a0a5f;
+  background-color: var(--brand-900);
   color: #fff;
-  border-color: #0a0a5f;
 }
 
 .SwiperSlider .swiper-pagination-bullet {
-  width: 15px;
-  height: 15px;
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  opacity: 0.55;
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .SwiperSlider .swiper-pagination-bullet.swiper-pagination-bullet-active {
-  background-color: #0a0a5f;
-  border-color: #0a0a5f;
+  width: 26px;
+  border-radius: 4px;
+  background-color: #fff;
+  opacity: 1;
 }
 
 .SwiperSlider .swiper-pagination-horizontal {
-  bottom: 20px !important;
+  bottom: 18px !important;
 }
 
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE
    ============================================================ */
 
-@media screen and (max-width: 1280px) and (min-width: 993px) {
-  .SwiperSlider img {
-    width: 100%;
-    height: auto;
-  }
-}
-
-@media screen and (min-width: 1540px) {
-  .SwiperSlider img {
-    height: 590px;
-  }
-}
-
-@media screen and (max-width: 1540px) and (min-width: 1281px) {
-  .SwiperSlider img {
-    height: 480px;
-  }
-}
-
 @media screen and (max-width: 992px) {
-  .SwiperSlider img {
-    width: 100%;
-    height: auto;
-  }
-
   .SwiperSlider .swiper-button-prev,
   .SwiperSlider .swiper-button-next {
     width: 36px;
@@ -89,54 +81,17 @@
 
   .SwiperSlider .swiper-button-prev::after,
   .SwiperSlider .swiper-button-next::after {
-    font-size: 16px;
-  }
-
-  .SwiperSlider .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
+    font-size: 14px;
   }
 }
 
 @media screen and (max-width: 768px) {
-  .SwiperSlider img {
-    width: 100%;
-    height: auto;
-  }
-
   .SwiperSlider .swiper-button-prev,
   .SwiperSlider .swiper-button-next {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     visibility: visible;
     opacity: 1;
-  }
-
-  .SwiperSlider .swiper-button-prev::after,
-  .SwiperSlider .swiper-button-next::after {
-    font-size: 14px;
-  }
-
-  .SwiperSlider .swiper-pagination-horizontal {
-    bottom: 10px !important;
-  }
-
-  .SwiperSlider .swiper-pagination-bullet {
-    width: 10px;
-    height: 10px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .SwiperSlider img {
-    width: 100%;
-    height: auto;
-  }
-
-  .SwiperSlider .swiper-button-prev,
-  .SwiperSlider .swiper-button-next {
-    width: 26px;
-    height: 26px;
   }
 
   .SwiperSlider .swiper-button-prev::after,
@@ -144,12 +99,27 @@
     font-size: 12px;
   }
 
+  .SwiperSlider .swiper-pagination-horizontal {
+    bottom: 10px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .SwiperSlider .swiper-button-prev,
+  .SwiperSlider .swiper-button-next {
+    display: none;
+  }
+
   .SwiperSlider .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .SwiperSlider .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 18px;
   }
 
   .SwiperSlider .swiper-pagination-horizontal {
-    bottom: 6px !important;
+    bottom: 8px !important;
   }
 }

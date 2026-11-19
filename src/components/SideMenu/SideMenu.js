@@ -9,6 +9,7 @@ import styles from "./SideMenu.module.css";
 const PAGE_LABELS = {
   "/account": "My Profile",
   "/orders": "My Orders",
+  "/requests": "My Requests",
   "/addressess": "My Addresses",
   "/change-password": "Change Password",
 };
@@ -102,6 +103,15 @@ const SideMenu = () => {
               onClick={close}
             >
               My Orders
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/requests"
+              className={path.startsWith("/requests") ? styles.Active : null}
+              onClick={close}
+            >
+              My Requests
             </Link>
           </li>
           <li>

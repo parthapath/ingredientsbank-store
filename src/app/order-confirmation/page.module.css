@@ -1,11 +1,11 @@
 .Details {
   padding: 15px;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--line);
 }
 
 .Details h1 {
   margin-top: 0;
-  color: #0A0A5F;
+  color: var(--brand-900);
 }
 
 .OrderId {
@@ -24,7 +24,7 @@
   width: 100%;
   padding: 15px 0;
   margin-top: 20px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--line);
 }
 
 .Product h2 {
@@ -131,4 +131,29 @@
     padding: 15px 0;
     font-size: 14px;
   }
+}
+
+/* --- Design-system refinements --- */
+
+.Details {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--sh-xs);
+}
+
+.Details h1 {
+  margin-bottom: 12px;
+  font-size: var(--fs-h2);
+}
+
+.OrderId {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.OrderTime {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
 }

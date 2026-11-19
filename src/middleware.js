@@ -16,6 +16,7 @@ export const config = {
     "/account/:path*",
     "/addressess/:path*",
     "/orders/:path*",
+    "/requests/:path*",
     "/change-password/:path*",
   ],
 };

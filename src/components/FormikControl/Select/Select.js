@@ -28,6 +28,8 @@ const Select = (props) => {
         {label}
       </label>
       <ReactSelect
+        // A fixed id, so the server and the browser render the same markup
+        instanceId={`select-${name}`}
         className={styles.FormControl}
         classNamePrefix="ReactSelect"
         options={options}

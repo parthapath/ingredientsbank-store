@@ -1,7 +1,17 @@
 .ReactSelect__control {
-    width: 200px;
-    max-width: 100%;
-    height: 42px;
-    border-radius: 4px !important;
-    box-shadow: none !important;
+  width: 220px;
+  max-width: 100%;
+  min-height: 44px !important;
+  border-radius: var(--r-sm) !important;
+  border-color: var(--line-2) !important;
+  box-shadow: none !important;
+}
+
+.ReactSelect__control:hover {
+  border-color: var(--ink-4) !important;
+}
+
+.ReactSelect__control--is-focused {
+  border-color: var(--brand-500) !important;
+  box-shadow: var(--ring) !important;
 }

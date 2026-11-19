@@ -1,107 +1,89 @@
+/* Editorial / legal document page — shares the global .prose rhythm */
+
+.ShippingAndReturns :global(.container) {
+  max-width: 900px;
+}
+
 .ShippingAndReturns h2 {
-  font-size: 26px;
-  margin-bottom: 30px;
+  margin: 0 0 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-h1);
+  letter-spacing: -0.03em;
 }
 
 .ShippingAndReturns h3 {
-  margin-top: 40px;
-  margin-bottom: 8px;
-  font-size: 18px;
-  color: #0A0A5F;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e8e8f0;
+  margin: 44px 0 12px;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.ShippingAndReturns h3 + p,
+.ShippingAndReturns h4 + p {
+  margin-top: 0;
+}
+
+.ShippingAndReturns h4 {
+  margin: 26px 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
 .ShippingAndReturns p {
   margin-bottom: 16px;
-  line-height: 28px;
-  color: #444;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.ShippingAndReturns strong {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .ShippingAndReturns ul {
-  margin-bottom: 16px;
+  margin: 0 0 20px;
   padding-left: 0;
-  counter-reset: shipping-counter;
 }
 
 .ShippingAndReturns ul li {
-  line-height: 26px;
-  padding-left: 28px;
   position: relative;
-  color: #444;
-  counter-increment: shipping-counter;
+  padding-left: 22px;
+  line-height: 1.75;
+  color: var(--ink-2);
 }
 
 .ShippingAndReturns ul li::before {
-  content: counter(shipping-counter) ".";
+  content: "";
   position: absolute;
-  left: 0;
-  color: #0A0A5F;
-  font-weight: 600;
-  min-width: 22px;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-400);
 }
 
 .ShippingAndReturns ul li + li {
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
 .ShippingAndReturns a {
-  color: #0A0A5F;
+  color: var(--brand-600);
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .ShippingAndReturns a:hover {
-  color: #1919ff;
+  color: var(--brand-500);
 }
-
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
 
 @media (max-width: 768px) {
   .ShippingAndReturns h2 {
-    font-size: 22px;
-    margin-bottom: 24px;
+    padding-bottom: 18px;
   }
 
   .ShippingAndReturns h3 {
-    margin-top: 32px;
-    font-size: 16px;
-  }
-
-  .ShippingAndReturns p {
-    line-height: 26px;
-  }
-
-  .ShippingAndReturns ul li + li {
-    margin-top: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .ShippingAndReturns h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-  }
-
-  .ShippingAndReturns h3 {
-    margin-top: 28px;
-    font-size: 15px;
-  }
-
-  .ShippingAndReturns p {
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .ShippingAndReturns ul li {
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .ShippingAndReturns ul li + li {
-    margin-top: 20px;
+    margin-top: 34px;
   }
 }

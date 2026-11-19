@@ -102,7 +102,7 @@ const SignUp = () => {
 
   return (
     <>
-      <title>Sign Up - Ingredients Bank</title>
+      <title>Sign Up | Ingredients Bank</title>
       <div className={["page-wrapper", styles.SignUp].join(" ")}>
         <div className="container">
           <h1>Welcome to Ingredients Bank</h1>

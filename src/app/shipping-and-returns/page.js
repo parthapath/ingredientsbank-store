@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: `Shipping and Returns - ${process.env.APP_NAME}`,
+  title: "Shipping and Returns",
 };
 
 const shippingAndReturns = async () => {

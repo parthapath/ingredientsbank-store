@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: `Terms and Conditions - ${process.env.APP_NAME}`,
+  title: "Terms and Conditions",
 };
 
 const termsAndConditions = async () => {

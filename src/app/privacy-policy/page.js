@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: `Privacy Policy - ${process.env.APP_NAME}`,
+  title: "Privacy Policy",
 };
 
 const privacyPolicy = async () => {

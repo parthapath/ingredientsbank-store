@@ -1,9 +1,11 @@
 "use client";
 import { useState, useEffect, Suspense, useCallback, useMemo } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import Cookies from "js-cookie";
+import Link from "next/link";
+import { readRegion } from "@/utils/region";
 import dynamic from "next/dynamic";
 import axios from "../../axios";
+import { LuSlidersHorizontal, LuX, LuChevronRight, LuSearchX } from "react-icons/lu";
 
 import { useAuth } from "@/hooks/useAuth";
 
@@ -56,6 +58,7 @@ const useApplications = () => {
 
 const useProducts = (page, selectedCategories, selectedApplications) => {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [pageInfo, setPageInfo] = useState({
     pageCount: 0,
     recordCount: 0,
@@ -64,12 +67,13 @@ const useProducts = (page, selectedCategories, selectedApplications) => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const regionObj = Cookies.get("region");
+      const regionObj = readRegion();
       let regionId = 5;
       if (regionObj) {
-        const region = JSON.parse(regionObj);
+        const region = regionObj;
         regionId = region.id;
       }
+      setLoading(true);
       try {
         const response = await axios.get(
           `/products?page=${page}&per-page=20&region=${regionId}&categories=${selectedCategories}&applications=${selectedApplications.join(
@@ -87,6 +91,8 @@ const useProducts = (page, selectedCategories, selectedApplications) => {
         });
       } catch (error) {
         console.error("Error fetching products:", error);
+      } finally {
+        setLoading(false);
       }
     };
     if (selectedCategories !== false) {
@@ -94,7 +100,7 @@ const useProducts = (page, selectedCategories, selectedApplications) => {
     }
   }, [selectedCategories, selectedApplications, page]);
 
-  return { products, pageInfo };
+  return { products, pageInfo, loading };
 };
 
 const Products = () => {
@@ -111,18 +117,21 @@ const Products = () => {
     queryCategories || ""
   );
   const [selectedApplications, setSelectedApplications] = useState(() =>
-    queryApplications ? queryApplications.split(",") : []
+    queryApplications ? queryApplications.split(",").filter(Boolean) : []
   );
   const [page, setPage] = useState(selectedPage ? parseInt(selectedPage) : 1);
   const [filterOpen, setFilterOpen] = useState(false);
 
   const categories = useCategories();
   const applications = useApplications();
-  const { products, pageInfo } = useProducts(
+  const { products, pageInfo, loading } = useProducts(
     page,
     selectedCategories,
     selectedApplications
   );
+
+  const activeCount =
+    (selectedCategories ? 1 : 0) + selectedApplications.length;
 
   const updateSearchParam = useCallback(
     ({ key, value }) => {
@@ -147,6 +156,11 @@ const Products = () => {
         ? prev.filter((value) => value !== val)
         : [...prev, val]
     );
+  }, []);
+
+  const clearAll = useCallback(() => {
+    setSelectedCategories("");
+    setSelectedApplications([]);
   }, []);
 
   useEffect(() => {
@@ -174,7 +188,7 @@ const Products = () => {
       setPage(newPage ? parseInt(newPage) : 1);
       setSelectedCategories(newCategories || "");
       setSelectedApplications(
-        newApplications ? newApplications.split(",") : []
+        newApplications ? newApplications.split(",").filter(Boolean) : []
       );
     };
 
@@ -184,6 +198,13 @@ const Products = () => {
       window.removeEventListener("popstate", handlePopState);
     };
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = filterOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterOpen]);
 
   const handlePageClick = useCallback(
     (e) => {
@@ -204,34 +225,85 @@ const Products = () => {
 
   return (
     <>
-      <title>Products - Ingredients Bank</title>
+      <title>Ingredients | Ingredients Bank</title>
       <div className={["page-wrapper", styles.ProductsPage].join(" ")}>
         <div className="container">
-          {/* Mobile: selected category + filter toggle */}
-          <div className={styles.MobileTopBar}>
-            <span className={styles.MobileActiveCategory}>
-              {selectedCategories ? selectedCategories : "All Categories"}
+          {/* ---------- Page header ---------- */}
+          <header className={styles.PageHead}>
+            <nav className={styles.Crumbs} aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <LuChevronRight aria-hidden="true" />
+              <span>Ingredients</span>
+              {selectedCategories ? (
+                <>
+                  <LuChevronRight aria-hidden="true" />
+                  <span>{selectedCategories}</span>
+                </>
+              ) : null}
+            </nav>
+            <h1>{selectedCategories || "All ingredients"}</h1>
+            <p>
+              Standardised actives and excipients, each released against a
+              published specification with full documentation.
+            </p>
+          </header>
+
+          {/* ---------- Toolbar ---------- */}
+          <div className={styles.Toolbar}>
+            <span className={styles.Count}>
+              {loading
+                ? "Loading ingredients…"
+                : pageInfo.recordCount > 0
+                ? `Showing ${pageInfo.recordRange.start}–${pageInfo.recordRange.end} of ${pageInfo.recordCount}`
+                : "No ingredients found"}
             </span>
+
+            <div className={styles.Chips}>
+              {selectedCategories ? (
+                <button
+                  type="button"
+                  className={styles.Chip}
+                  onClick={clearSelectedCategories}
+                >
+                  {selectedCategories}
+                  <LuX aria-hidden="true" />
+                </button>
+              ) : null}
+              {selectedApplications.map((a) => (
+                <button
+                  type="button"
+                  key={a}
+                  className={styles.Chip}
+                  onClick={() => handleApplicationFilter(a)}
+                >
+                  {a}
+                  <LuX aria-hidden="true" />
+                </button>
+              ))}
+              {activeCount > 1 ? (
+                <button
+                  type="button"
+                  className={styles.ClearAll}
+                  onClick={clearAll}
+                >
+                  Clear all
+                </button>
+              ) : null}
+            </div>
+
             <button
               className={styles.FilterToggle}
               onClick={() => setFilterOpen(true)}
               aria-label="Open filters"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="4" y1="6" x2="20" y2="6"/>
-                <line x1="8" y1="12" x2="20" y2="12"/>
-                <line x1="12" y1="18" x2="20" y2="18"/>
-              </svg>
+              <LuSlidersHorizontal aria-hidden="true" />
               Filters
-              {(selectedCategories || selectedApplications.length > 0) && (
-                <span className={styles.FilterBadge}>
-                  {(selectedCategories ? 1 : 0) + selectedApplications.length}
-                </span>
+              {activeCount > 0 && (
+                <span className={styles.FilterBadge}>{activeCount}</span>
               )}
             </button>
           </div>
 
-          {/* Mobile drawer backdrop */}
           {filterOpen && (
             <div
               className={styles.FilterBackdrop}
@@ -240,8 +312,13 @@ const Products = () => {
           )}
 
           <div className={styles.PageContent}>
-            {/* Sidebar / drawer */}
-            <div className={[styles.Filters, filterOpen ? styles.FiltersOpen : ""].join(" ")}>
+            {/* ---------- Sidebar / drawer ---------- */}
+            <aside
+              className={[
+                styles.Filters,
+                filterOpen ? styles.FiltersOpen : "",
+              ].join(" ")}
+            >
               <div className={styles.FilterHeader}>
                 <span>Filters</span>
                 <button
@@ -249,102 +326,137 @@ const Products = () => {
                   onClick={() => setFilterOpen(false)}
                   aria-label="Close filters"
                 >
-                  ✕
+                  <LuX />
                 </button>
               </div>
-              <div className={styles.Filter}>
-                <h4>Categories</h4>
-                <ul>
-                  <li
-                    className={selectedCategories === "" ? styles.Active : null}
-                    onClick={() => { clearSelectedCategories(); setFilterOpen(false); }}
-                  >
-                    All
-                  </li>
-                  {categories.length
-                    ? categories.map((item, i) => {
-                        return (
-                          <li
-                            className={
-                              selectedCategories === item.name
-                                ? styles.Active
-                                : null
-                            }
-                            onClick={() => { handleCategoryFilter(item.name); setFilterOpen(false); }}
-                            key={i}
-                          >
-                            {item.name}
-                          </li>
-                        );
-                      })
-                    : null}
-                </ul>
+
+              <div className={styles.FilterScroll}>
+                <div className={styles.Filter}>
+                  <h4>Categories</h4>
+                  <ul className={styles.CategoryList}>
+                    <li>
+                      <button
+                        type="button"
+                        className={selectedCategories === "" ? styles.Active : ""}
+                        onClick={() => {
+                          clearSelectedCategories();
+                          setFilterOpen(false);
+                        }}
+                      >
+                        All ingredients
+                      </button>
+                    </li>
+                    {categories.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          className={
+                            selectedCategories === item.name ? styles.Active : ""
+                          }
+                          onClick={() => {
+                            handleCategoryFilter(item.name);
+                            setFilterOpen(false);
+                          }}
+                        >
+                          {item.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.Filter}>
+                  <h4>Applications</h4>
+                  <ul className={styles.AppList}>
+                    {applications.map((item) => (
+                      <li key={item.id}>
+                        <Checkbox
+                          checked={selectedApplications.includes(item.name)}
+                          name={String(item.id)}
+                          change={() => handleApplicationFilter(item.name)}
+                          label={item.name}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.FilterCta}>
+                  <p>Cannot find the ingredient you need?</p>
+                  <Link href="/contact-us" className="btn btn-primary btn-sm">
+                    Ask our sourcing team
+                  </Link>
+                </div>
               </div>
-              <div className={styles.Filter}>
-                <h4>Applications</h4>
-                <ul>
-                  {applications.length
-                    ? applications.map((item, i) => {
-                        return (
-                          <li key={i}>
-                            <Checkbox
-                              checked={
-                                selectedApplications.includes(item.name)
-                                  ? true
-                                  : false
-                              }
-                              name={item.id}
-                              change={() => handleApplicationFilter(item.name)}
-                              label={item.name}
-                            />
-                          </li>
-                        );
-                      })
-                    : null}
-                </ul>
+
+              <div className={styles.FilterFoot}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setFilterOpen(false)}
+                >
+                  Show results
+                </button>
               </div>
-            </div>
+            </aside>
+
+            {/* ---------- Results ---------- */}
             <div className={styles.ProductsWrapper}>
-              <div className={styles.Products}>
-                <div className={styles.NoOfProducts}>
-                  {pageInfo.recordCount > 0 ? (
-                    <span>
-                      Showing {pageInfo.recordRange.start} -{" "}
-                      {pageInfo.recordRange.end} of {pageInfo.recordCount}
-                    </span>
-                  ) : (
-                    <span>No Products found</span>
-                  )}
+              {loading ? (
+                <div className={styles.Skeletons}>
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div key={i} className="skeleton" />
+                  ))}
                 </div>
-                <div className={styles.ProductsList}>
+              ) : products.length ? (
+                <>
                   {memoizedProductsList}
-                </div>
-                {pageInfo.recordCount > 20 && (
-                  <div className={styles.Pagination}>
+                  {pageInfo.recordCount > 20 && (
                     <ReactPaginate
-                      nextLabel="NEXT"
+                      nextLabel="Next"
                       onPageChange={handlePageClick}
                       pageRangeDisplayed={3}
                       marginPagesDisplayed={2}
                       forcePage={page - 1}
                       pageCount={pageInfo.pageCount}
-                      previousLabel="PREVIOUS"
+                      previousLabel="Previous"
                       pageClassName="page-item"
                       pageLinkClassName="page-link"
                       previousClassName="page-item"
                       previousLinkClassName="page-link"
                       nextClassName="page-item"
                       nextLinkClassName="page-link"
-                      breakLabel="..."
+                      breakLabel="…"
                       breakClassName="page-item"
                       breakLinkClassName="page-link"
                       containerClassName="pagination"
                       activeClassName="active"
                       renderOnZeroPageCount={null}
                     />
+                  )}
+                </>
+              ) : (
+                <div className={styles.Empty}>
+                  <LuSearchX aria-hidden="true" />
+                  <h3>No ingredients match those filters</h3>
+                  <p>
+                    Try removing a filter, or tell us what you are looking for
+                    and we will source it.
+                  </p>
+                  <div className={styles.EmptyActions}>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={clearAll}
+                    >
+                      Clear filters
+                    </button>
+                    <Link href="/contact-us" className="btn btn-primary">
+                      Request an ingredient
+                    </Link>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -354,7 +466,7 @@ const Products = () => {
 };
 
 const ProductsWithSuspense = () => (
-  <Suspense fallback={<div>Loading...</div>}>
+  <Suspense fallback={<div className="page-wrapper" />}>
     <Products />
   </Suspense>
 );

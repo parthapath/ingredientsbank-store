@@ -1,188 +1,301 @@
-.Sku {
-  padding-bottom: 30px;
+/* Compact purchase panel: sizes · price + quantity + Buy Now · stock */
+
+.Muted {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
 }
 
-.Sku span {
-  font-weight: 600;
+.Unavailable {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.Unavailable strong {
+  color: var(--ink);
+}
+
+/* ---------------- Pack sizes + SKU ---------------- */
+
+.TopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
 }
 
 .Sizes {
-  padding-top: 30px;
   display: flex;
-  border-top: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.Sizes .Size {
-  padding: 10px;
-  border: 2px solid #f0f0f0;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all ease 0.3s;
+.Size {
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
   font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
 }
 
-.Sizes .Size.Active {
-  border: 2px solid #0A0A5F;
-  background-color: #ebebeb;
+.Size:hover {
+  border-color: var(--brand-400);
+  color: var(--brand-700);
 }
 
-.Sizes .Size:hover {
-  background-color: #ebebeb;
-  border: 2px solid #0A0A5F;
+.Size.Active {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+  color: var(--brand-800, var(--brand-900));
 }
 
-.Sizes .Size + .Size {
-  margin-left: 10px;
+.Sku {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
 }
 
-.QuantityPrice {
-  margin: 20px 0 15px;
+/* ---------------- Price · quantity · Buy Now ---------------- */
+
+.OrderRow {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
 }
 
-.Quantity {
-  width: 60px;
-}
-
-.Quantity input {
-  text-align: center;
+.PriceBlock {
+  min-width: 0;
 }
 
 .Price {
-  margin: 22px 0 0 30px;
-  font-size: 22px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--brand-900);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .Price span {
-  font-size: 16px;
-  font-weight: 400;
-  color: #999;
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--ink-4);
 }
 
-.PricingList {
-  padding: 30px 0 0 30px;
+.Price .PriceLoading {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.Total {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.Total strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.Controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.Stepper {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-full);
+  background: var(--surface);
+}
+
+.Stepper button {
+  width: 36px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--ink-2);
   cursor: pointer;
-  color: #0A0A5F;
-  text-decoration: underline;
+  transition: color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+.Stepper button:hover:not(:disabled) {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.Stepper button:disabled {
+  color: var(--line-2);
+  cursor: not-allowed;
+}
+
+.Stepper svg {
+  width: 15px;
+  height: 15px;
+}
+
+.Stepper input {
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .BuyNow {
-  margin-top: 30px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid #f0f0f0;
+  --btn-h: 42px;
+  padding: 0 20px;
 }
 
-.NoStock,
-.LowStock,
-.NoQty {
-  color: #f00;
+.BuyNow svg {
+  width: 16px;
+  height: 16px;
 }
 
-.NoStock {
-  font-size: 16px;
+.BuyNow:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.StockWarning {
-  color: #777;
+/* ---------------- Stock + volume pricing ---------------- */
+
+.Meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12.5px;
 }
 
-.PricingsContent {
-  margin: 0 -32px;
+.StockLow,
+.StockOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
 }
+
+.StockLow::before,
+.StockOk::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.StockLow {
+  color: var(--warning);
+}
+
+.StockOk {
+  color: var(--accent-700);
+}
+
+.PricingLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--brand-600);
+  cursor: pointer;
+}
+
+.PricingLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.Error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--r-xs);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+/* ---------------- Volume pricing pop-up ---------------- */
 
 .PricingsTable {
   width: 100%;
-  table-layout: fixed;
 }
 
 .PricingsTable th,
 .PricingsTable td {
-  width: 33.33%;
-  padding-left: 32px;
+  width: 50%;
 }
 
-@media (max-width: 768px) {
-  .PricingsContent {
-    margin: 0 -20px;
-  }
-
-  .PricingsTable th,
-  .PricingsTable td {
-    padding-left: 20px;
-  }
+.PricingsTable td {
+  font-variant-numeric: tabular-nums;
 }
+
+.PricingsTable tr.CurrentTier td {
+  background: var(--brand-50);
+  color: var(--brand-800, var(--brand-900));
+  font-weight: 650;
+}
+
+/* ---------------- Small screens ---------------- */
 
 @media (max-width: 480px) {
-  .PricingsContent {
-    margin: 0 -15px;
+  .OrderRow {
+    padding: 12px;
   }
 
-  .PricingsTable th,
-  .PricingsTable td {
-    padding-left: 15px;
-  }
-}
-
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 768px) {
-  .Sizes {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .Sizes .Size + .Size {
-    margin-left: 0;
-  }
-
-  .QuantityPrice {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .Price {
-    margin: 0;
-    padding-top: 22px;
-    font-size: 20px;
-  }
-
-  .PricingList {
-    padding-left: 0;
-    padding-top: 22px;
+  /* Price on its own line, then quantity and a wide Buy Now */
+  .Controls {
+    width: 100%;
   }
 
   .BuyNow {
-    margin-top: 20px;
-    padding-bottom: 25px;
-  }
-}
-
-@media (max-width: 480px) {
-  .Sizes .Size {
-    padding: 8px;
-    font-size: 13px;
-  }
-
-  .Price {
-    font-size: 18px;
-  }
-
-  .Price span {
-    font-size: 14px;
-  }
-
-  .BuyNow {
-    margin-top: 15px;
-    padding-bottom: 20px;
-  }
-
-  .NoStock {
-    font-size: 14px;
+    flex: 1;
   }
 }

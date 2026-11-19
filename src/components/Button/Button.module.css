@@ -1,49 +1,75 @@
 .Btn {
+  --btn-h: 46px;
   width: auto;
-  padding: 12px 20px;
-  border: 0;
-  text-transform: uppercase;
-  font-size: 14px;
+  height: var(--btn-h);
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
   cursor: pointer;
-  font-weight: 600;
-  transition: all ease 0.3s;
-  border-radius: 4px;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.Btn:active {
+  transform: translateY(1px);
 }
 
 .Btn span {
-  margin-left: 10px;
+  margin-left: 0;
 }
 
 .Primary {
   color: #fff;
-  background-color: #0A0A5F;
+  background-color: var(--brand-900);
+  box-shadow: var(--sh-sm);
 }
 
 .Primary:hover {
-  background-color: #1313b1;
+  color: #fff;
+  background-color: var(--brand-700);
+  box-shadow: var(--sh-md);
 }
 
 .Secondary {
-  color: #0A0A5F;
+  color: var(--brand-900);
   background-color: #fff;
 }
 
 .Secondary:hover {
-  color: #0A0A5F;
-  background-color: #ebebeb;
+  color: var(--brand-900);
+  background-color: var(--brand-50);
+  box-shadow: var(--sh-md);
 }
 
 .Default {
-  color: #0A0A5F;
-  background-color: #ebebeb;
+  color: var(--ink);
+  background-color: transparent;
+  border-color: var(--line-2);
+}
+
+.Default:hover {
+  color: var(--brand-900);
+  background-color: var(--surface-2);
+  border-color: var(--ink-4);
 }
 
 .Btn[disabled] {
-  opacity: 0.3;
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .W100 {
@@ -52,75 +78,69 @@
 
 .Info {
   color: #fff;
-  background-color: #00cfe8;
+  background-color: var(--brand-500);
+}
+
+.Info:hover {
+  color: #fff;
+  background-color: var(--brand-600);
 }
 
 .InfoM {
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 7px;
-  color: #fff;
-  background-color: #00cfe8;
-  font-size: 12px;
-  text-transform: none;
+  --btn-h: 34px;
+  padding: 0 14px;
+  color: var(--brand-700);
+  background-color: var(--brand-50);
+  border-color: var(--brand-100);
+  font-size: var(--fs-xs);
+}
+
+.InfoM:hover {
+  color: var(--brand-800);
+  background-color: var(--brand-100);
 }
 
 .Loading {
   cursor: default;
 }
 
+/* Spinner */
+
 .LdsRing {
+  position: relative;
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  z-index: 9999;
-  left: 0;
-  right: 0;
+  width: 18px;
+  height: 18px;
 }
 
 .LdsRing div {
   box-sizing: border-box;
   display: block;
   position: absolute;
-  width: 16px;
-  height: 16px;
-  margin: 1px;
-  border: 2px solid #fff;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
   border-radius: 50%;
-  animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-  border-color: #fff transparent transparent transparent;
+  animation: ib-spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  border-color: currentColor transparent transparent transparent;
 }
 
 .LdsRing div:nth-child(1) {
-  animation-delay: -0.45s;
+  animation-delay: -0.4s;
 }
 
 .LdsRing div:nth-child(2) {
-  animation-delay: -0.3s;
+  animation-delay: -0.26s;
 }
 
 .LdsRing div:nth-child(3) {
-  animation-delay: -0.15s;
+  animation-delay: -0.13s;
 }
-
-@keyframes lds-ring {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
 
 @media (max-width: 480px) {
   .Btn {
-    padding: 10px 16px;
-    font-size: 13px;
+    --btn-h: 44px;
+    padding: 0 18px;
   }
 }

@@ -15,13 +15,20 @@ const FileInput = (props) => {
   const inputRef = useRef(null);
 
   const onFileSelect = () => {
-    setFileName(inputRef.current.files[0].name);
-    setFieldValue(name, inputRef.current.files[0]);
+    const file = inputRef.current.files[0];
+    // Cancelling the file picker can fire "change" with no file
+    if (!file) {
+      return;
+    }
+    setFileName(file.name);
+    setFieldValue(name, file);
   };
 
   const onFileRemove = () => {
     inputRef.current.value = "";
     setFileName(null);
+    // Clear the form value too, otherwise the removed file is still submitted
+    setFieldValue(name, "");
   };
 
   let content = (

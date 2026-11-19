@@ -1,5 +1,17 @@
+/* Shares the react-select theme defined in FormikControl/Select/Select.css */
+
 .ReactSelect__control {
-    height: 42px;
-    border-radius: 4px !important;
-    box-shadow: none !important;
+  min-height: 46px !important;
+  border-radius: var(--r-sm) !important;
+  border-color: var(--line-2) !important;
+  box-shadow: none !important;
+}
+
+.ReactSelect__control:hover {
+  border-color: var(--ink-4) !important;
+}
+
+.ReactSelect__control--is-focused {
+  border-color: var(--brand-500) !important;
+  box-shadow: var(--ring) !important;
 }

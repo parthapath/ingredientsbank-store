@@ -2,80 +2,95 @@
   min-height: 600px;
 }
 
+.SignUp :global(.container) {
+  max-width: 900px;
+}
+
 .SignUp h1 {
-  font-size: 25px;
+  margin: 0 0 10px;
+  font-size: var(--fs-h1);
 }
 
 .Notes {
-  width: 780px;
-  padding: 20px;
-  margin-top: 30px;
-  background-color: #ebebeb;
-  border-top: 5px solid #0A0A5F;
+  width: 100%;
+  padding: 18px 20px;
+  margin-top: 6px;
+  border: 1px solid var(--brand-100);
+  border-radius: var(--r-md);
+  background-color: var(--brand-50);
+  color: var(--brand-800);
+}
+
+.Notes p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.Notes p + p {
+  margin-top: 10px;
 }
 
 .Notes a {
   text-decoration: underline;
-  color: #0A0A5F;
+  text-underline-offset: 3px;
+  font-weight: 650;
+  color: var(--brand-700);
 }
 
 .ResendSuccess {
   display: flex;
   align-items: center;
+  gap: 7px;
+  color: var(--accent-700);
+  font-weight: 550;
 }
 
 .ResendSuccess svg {
-  width: 22px;
-  height: 22px;
-  margin-right: 5px;
-  color: #0A0A5F;
+  width: 19px;
+  height: 19px;
+  color: var(--accent-600);
 }
 
+/* ---------------- Form ---------------- */
+
 .SignUpFormWrapper {
-  width: 800px;
-  margin-top: 40px;
+  width: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--sh-xs);
 }
 
 .SignUpFormWrapper .FormBody {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
 }
 
-/* Responsive Styles */
+/* Address lines and country read better full width */
+.SignUpFormWrapper .FormBody > div:nth-child(9),
+.SignUpFormWrapper .FormBody > div:nth-child(10) {
+  grid-column: span 2;
+}
+
+.SignUpFormWrapper :global(.form-actions) {
+  padding-top: 20px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
 
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE
    ============================================================ */
 
-@media (max-width: 992px) {
-  .SignUpFormWrapper {
-    width: 600px;
-  }
-
-  .Notes {
-    width: 600px;
-  }
-}
-
 @media (max-width: 768px) {
-  .SignUp h1 {
-    font-size: 22px;
-  }
-
-  .SignUpFormWrapper {
-    width: 100%;
-    margin-top: 30px;
-  }
-
-  .SignUpFormWrapper .FormBody {
-    flex-direction: column;
-  }
-
-  .Notes {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
+  .SignUpFormWrapper .FormBody,
+  .SignUpFormWrapper .FormBody > div:nth-child(9),
+  .SignUpFormWrapper .FormBody > div:nth-child(10) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: span 1;
   }
 }
 
@@ -84,21 +99,8 @@
     min-height: 400px;
   }
 
-  .SignUp h1 {
-    font-size: 20px;
-  }
-
-  .SignUpFormWrapper {
-    margin-top: 20px;
-  }
-
   .Notes {
-    padding: 12px;
-    font-size: 13px;
-  }
-
-  .ResendSuccess svg {
-    width: 18px;
-    height: 18px;
+    padding: 15px;
+    font-size: var(--fs-sm);
   }
 }

@@ -1,35 +1,11 @@
 "use client";
-import { motion, useInView, useAnimation } from "framer-motion";
-import { useRef, useEffect } from "react";
+import Reveal from "../Reveal/Reveal";
 
-export default function FadeIn({ children, delay }) {
-  const ref = useRef(null);
-  const isInview = useInView(ref, { once: true });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (isInview) {
-      controls.start("visible");
-    }
-  }, [isInview]);
-
+/* Kept for backwards compatibility — now delegates to the shared Reveal. */
+export default function FadeIn({ children, delay = 0, className }) {
   return (
-    <motion.div
-      ref={ref}
-      variants={{
-        hidden: { opacity: 0, scale: 0.85 },
-        visible: { opacity: 1, scale: 1 },
-      }}
-      transition={{
-        duration: 0.2,
-        damping: 8,
-        delay: delay,
-        stiffness: 100,
-      }}
-      initial="hidden"
-      animate={controls}
-    >
+    <Reveal variant="scale" delay={delay} duration={0.5} className={className}>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }

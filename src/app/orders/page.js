@@ -5,7 +5,7 @@ import axios from "../../axios";
 import moment from "moment";
 import Link from "next/link";
 import Image from "next/image";
-import Cookies from "js-cookie";
+import { readRegion } from "@/utils/region";
 import dynamic from "next/dynamic";
 
 import styles from "./page.module.css";
@@ -28,10 +28,10 @@ const Orders = () => {
   const [pageCount, setPageCount] = useState(0);
   const [recordCount, setRecordCount] = useState(0);
 
-  const regionObj = Cookies.get("region");
+  const regionObj = readRegion();
   let regionId = 5;
   if (regionObj) {
-    const region = JSON.parse(regionObj);
+    const region = regionObj;
     regionId = region.id;
   }
 
@@ -70,7 +70,7 @@ const Orders = () => {
 
   return (
     <>
-      <title>Orders - Ingredients Bank</title>
+      <title>Orders | Ingredients Bank</title>
       <div className={["page-wrapper", styles.OrdersWrapper].join(" ")}>
         <div className={["container", styles.Container].join(" ")}>
           <SideMenu />

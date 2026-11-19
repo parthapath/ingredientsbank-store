@@ -65,7 +65,7 @@ const ChangePassword = () => {
 
   return (
     <>
-      <title>Change Password - Ingredients Bank</title>
+      <title>Change Password | Ingredients Bank</title>
       <div className={["page-wrapper", styles.Account].join(" ")}>
         <div className={["container", styles.Container].join(" ")}>
           <SideMenu />

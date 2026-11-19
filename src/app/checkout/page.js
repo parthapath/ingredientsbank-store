@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import axios from "../../axios";
-import Cookies from "js-cookie";
+import { readRegion } from "@/utils/region";
 
 import styles from "./page.module.css";
 
@@ -27,11 +27,11 @@ const Checkout = () => {
   const handlePlaceOrder = async () => {
     setIsLoading(true);
 
-    const regionObj = Cookies.get("region");
+    const regionObj = readRegion();
     let regionId = 5;
     let regionCurency = "USD";
     if (regionObj) {
-      const region = JSON.parse(regionObj);
+      const region = regionObj;
       regionId = region.id;
       regionCurency = region.currency;
     }
@@ -169,7 +169,7 @@ const Checkout = () => {
 
   return (
     <>
-      <title>Checkout - Ingredients Bank</title>
+      <title>Checkout | Ingredients Bank</title>
       <div className={["page-wrapper", styles.Checkout].join(" ")}>
         <div className="container">
           <div className={styles.Details}>

@@ -1,25 +1,23 @@
 .Categories {
-    margin: 0 -4px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
 }
 
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   .Categories {
-    margin: 0 -4px;
-    justify-content: space-between;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 900px) {
   .Categories {
-    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .Categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

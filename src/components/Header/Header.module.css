@@ -1,326 +1,706 @@
 .Header {
-  width: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 99;
-  background-color: #0a0a5f;
-  border-bottom: 1px solid #ccc;
+  width: 100%;
+  z-index: var(--z-header);
+  background: var(--surface);
 }
 
-.HeaderWrap {
-  height: 87px;
-  padding: 6px 0;
-  display: flex;
-  align-items: center;
-  padding: 10px 15px;
+/* ------------------------------------------------------------
+   Utility bar
+   ------------------------------------------------------------ */
+
+.TopBar {
+  height: var(--topbar-h);
+  background: var(--brand-950);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-xs);
+  /* Stays put on scroll — sign-in and the account menu live here.
+     Must not clip, so its dropdowns can escape over the nav bar. */
+  position: relative;
+  z-index: 2;
 }
 
-.HeaderLeft {
+.TopBarInner {
+  height: var(--topbar-h);
   display: flex;
   align-items: center;
-  order: 1;
+  justify-content: space-between;
+  gap: var(--sp-6);
 }
 
-.HeaderRight {
+.Assurance {
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-left: auto;
-  order: 3;
+  gap: 8px;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.HeaderBottom {
+.Assurance svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent-500);
+}
+
+.TopBarRight {
   display: flex;
   align-items: center;
-  gap: 15px;
-  order: 2;
+  gap: clamp(10px, 1.2vw, 18px);
+  flex: none;
+}
+
+.TopDivider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ------------------------------------------------------------
+   Main bar
+   ------------------------------------------------------------ */
+
+.NavBar {
+  height: var(--navbar-h);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: height var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+.NavInner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 28px);
+}
+
+.Scrolled .NavBar {
+  height: 64px;
+  box-shadow: 0 8px 28px -18px rgba(10, 10, 95, 0.4);
 }
 
 .Logo {
-  margin-right: 80px;
-}
-
-.Logo a {
-  display: flex;
-}
-
-.HeaderActions {
-  margin-left: 15px;
+  flex: none;
   display: flex;
   align-items: center;
 }
 
-.HeaderActions .HeaderAction:last-child {
-  padding: 0 0px 0 8px;
+.Logo img {
+  width: auto;
+  height: clamp(40px, 3.7vw, 56px);
+  transition: height var(--t-base) var(--ease-out);
 }
 
-.HeaderActions .SignInUp {
-  margin-left: 20px;
-  font-weight: 500;
-  color: #fff;
+.Scrolled .Logo img {
+  height: clamp(34px, 3.1vw, 46px);
 }
 
-.HeaderActions .SignInUp span {
-  margin: 0 5px;
-}
-
-.HeaderActions .SignInUp a {
-  color: #fff;
-}
-
-.MyAccount {
-  margin-left: 15px;
-  position: relative;
+.Burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.Burger:hover {
+  background: var(--surface-3);
+}
+
+.Burger svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ------------------------------------------------------------
+   Primary nav
+   ------------------------------------------------------------ */
+
+.Nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.NavItem {
+  position: relative;
+}
+
+.NavLink {
+  height: 38px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+.NavLink svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.6;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.NavLink:hover {
+  color: var(--brand-900);
+  background: var(--surface-2);
+}
+
+.NavLinkOpen {
+  color: var(--brand-900);
+  background: var(--surface-3);
+}
+
+.NavLinkOpen svg {
+  transform: rotate(180deg);
+}
+
+/* ------------------------------------------------------------
+   Dropdowns / mega menu
+   ------------------------------------------------------------ */
+
+.Dropdown,
+.Mega {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 5;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-lg);
+}
+
+.DropdownRight {
+  left: auto;
+  right: 0;
+}
+
+.Dropdown {
+  min-width: 268px;
+}
+
+.DropdownWide {
+  min-width: 460px;
+}
+
+.DropdownList li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.DropdownList li a:hover {
+  background: var(--surface-2);
+}
+
+.DropdownList strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.DropdownList span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.DropdownGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.DropdownGrid li a,
+.DropdownPlain li a,
+.DropdownPlain li button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.DropdownGrid li a:hover,
+.DropdownPlain li a:hover,
+.DropdownPlain li button:hover {
+  background: var(--surface-2);
+  color: var(--brand-700);
+}
+
+.DropdownPlain {
+  min-width: 190px;
+}
+
+/* Mega menu */
+
+.Mega {
+  width: min(760px, calc(100vw - 48px));
+  padding: 22px;
+}
+
+.MegaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 26px;
+}
+
+.MegaLabel {
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.MegaList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 10px;
+}
+
+.MegaList li a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.MegaList li a:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+  transform: translateX(2px);
+}
+
+.MegaAside {
+  padding: 20px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(160deg, var(--brand-900), var(--brand-700));
+  color: #fff;
+}
+
+.MegaAside .MegaLabel {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.MegaAside p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ------------------------------------------------------------
+   Right-hand actions
+   ------------------------------------------------------------ */
+
+.Actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.SearchSlot {
+  min-width: 0;
+}
+
+/* Auth block — lives in the dark utility bar */
+
+.AuthActions,
+.AccountWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.SignIn {
+  height: 26px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.SignIn:hover,
+.SignInOpen {
+  color: #fff;
+}
+
+.SignIn > svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+
+.SignIn > svg:last-child {
+  width: 14px;
+  opacity: 0.6;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.SignInOpen > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.SignUp {
+  height: 26px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r-full);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.SignUp:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--brand-900);
+}
+
+.Avatar {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .AccountName {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mobile-only account entry point in the nav bar */
+
+.MobileAccount {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.MobileAccount:hover {
+  background: var(--surface-3);
+}
+
+.MobileAccount svg {
+  width: 18px;
+  height: 18px;
+}
+
+.MobileAccount .Avatar {
+  width: 26px;
+  height: 26px;
+  background: var(--brand-900);
+  font-size: var(--fs-xs);
+}
+
+.QuoteBtn {
+  /* Switched on at >=1200px, where the nav row has room for it */
+  display: none;
+  height: 40px;
+  padding: 0 18px;
+  align-items: center;
+  border-radius: var(--r-full);
+  background: var(--brand-500);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -8px rgba(22, 76, 233, 0.75);
+  transition: background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.QuoteBtn:hover {
+  background: var(--brand-600);
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(22, 76, 233, 0.75);
+  transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------
+   Scrims + mobile drawer
+   ------------------------------------------------------------ */
+
+.MenuScrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 90;
+}
+
+.DrawerScrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 300;
+}
+
+.Drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  z-index: 301;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: var(--sh-xl);
+}
+
+.DrawerHead {
+  flex: none;
+  height: 66px;
+  padding: 0 18px;
   display: flex;
   align-items: center;
-  color: #fff;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
 
-.AccountName span {
-  line-height: 24px;
+.DrawerHead img {
+  width: auto;
+  height: 34px;
 }
 
-.AccountName svg {
-  width: 24px;
-  height: 24px;
-  margin-right: 5px;
+.DrawerHead button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
 }
 
-.AccountMenu {
-  width: 200px;
-  padding: 20px;
-  margin-top: 48px;
-  background-color: #fff;
-  position: absolute;
-  right: 0;
-  z-index: 99;
-  box-shadow: 0px 3px 6px #0000000f;
-  border: 1px solid #ececec;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+.DrawerHead button svg {
+  width: 19px;
+  height: 19px;
 }
 
-.AccountMenu li + li {
-  margin-top: 15px;
+.DrawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  overscroll-behavior: contain;
 }
 
-.Overlay {
-  position: fixed;
+.DrawerLabel {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.DrawerBody .DrawerLabel:first-child {
+  margin-top: 0;
+}
+
+.DrawerRegion {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.DrawerList li a,
+.DrawerList li button {
+  display: block;
   width: 100%;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.3);
-  left: 0;
-  top: 85px;
-  z-index: 8;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
 }
 
-/* Responsive Styles */
+.DrawerList li a:hover,
+.DrawerList li button:hover {
+  background: var(--surface-2);
+  color: var(--brand-700);
+}
 
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
+.DrawerFoot {
+  flex: none;
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
 
-@media (max-width: 1200px) {
-  .Logo {
-    margin-right: 30px;
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+/* With auth moved to the utility bar there is room for the quote CTA */
+@media (min-width: 1200px) {
+  .QuoteBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1280px) {
+  .NavLink {
+    padding: 0 10px;
+    font-size: 0.8438rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .NavLink {
+    padding: 0 8px;
   }
 
-  .Logo img {
-    max-width: 260px;
-    height: auto;
-  }
-
-  .HeaderActions .SignInUp {
-    margin-left: 10px;
-  }
-
-  .AccountName span {
+  .AccountName {
     display: none;
-  }
-
-  .AccountName svg {
-    margin-right: 0;
-  }
-
-  .MyAccount {
-    margin-left: 0;
   }
 }
 
 @media (max-width: 992px) {
-  .HeaderWrap {
-    height: auto;
-    padding: 10px 15px;
-    flex-wrap: wrap;
-  }
-
-  .HeaderLeft {
-    order: 1;
-  }
-
-  .HeaderRight {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .HeaderBottom {
-    order: 3;
-    width: 100%;
-    margin-top: 8px;
-  }
-
-  .Logo {
-    margin-right: 0;
-  }
-
-  .Logo img {
-    max-width: 160px;
-    height: auto;
-  }
-
-  .HeaderActions {
-    margin-left: 0;
-    gap: 10px;
-  }
-
-  .HeaderActions .HeaderAction:last-child {
-    padding: 0;
-  }
-
-  .HeaderActions .SignInUp {
-    margin-left: 0;
-    font-size: 13px;
-    gap: 6px;
-  }
-
-  .HeaderActions .SignInUp span {
-    display: inline;
-    margin: 0 10px;
-  }
-
-  .AccountName span {
+  .TopBar,
+  .Nav,
+  .QuoteBtn {
     display: none;
   }
 
-  .AccountName svg {
-    margin-right: 0;
+  .NavBar,
+  .Scrolled .NavBar {
+    height: var(--navbar-h);
   }
 
-  .MyAccount {
-    margin-left: 0;
-  }
-
-  .AccountMenu {
-    margin-top: 38px;
-    width: 180px;
-    padding: 15px;
-  }
-
-  .Overlay {
-    top: 102px;
-  }
-}
-
-@media (max-width: 768px) {
-  .HeaderWrap {
+  .NavInner {
     flex-wrap: wrap;
+    align-content: center;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
-  .HeaderLeft {
+  .Burger {
+    display: inline-flex;
     order: 1;
   }
 
-  .HeaderRight {
+  .Logo {
     order: 2;
+  }
+
+  .Logo img,
+  .Scrolled .Logo img {
+    height: 38px;
+  }
+
+  /* Let the action items participate directly in the wrapping nav row so the
+     search can claim a full-width second line. */
+  .Actions {
+    display: contents;
+  }
+
+  .MobileAccount {
+    display: inline-flex;
+    order: 3;
     margin-left: auto;
   }
 
-  .HeaderBottom {
-    order: 3;
-    width: 100%;
-    margin-top: 8px;
-  }
-
-  .Logo {
-    margin-right: 0;
-  }
-
-  .Logo img {
-    max-width: 160px;
-  }
-
-  .HeaderActions {
-    margin-left: 0;
-    gap: 10px;
-  }
-
-  .HeaderActions .HeaderAction:last-child {
-    padding: 0;
-  }
-
-  .HeaderActions .SignInUp {
-    margin-left: 0;
-    font-size: 13px;
-    gap: 6px;
-  }
-
-  .HeaderActions .SignInUp span {
-    display: inline;
-    margin: 0 10px;
-  }
-
-  .AccountName span {
-    display: none;
-  }
-
-  .AccountName svg {
-    margin-right: 0;
-  }
-
-  .MyAccount {
-    margin-left: 0;
-  }
-
-  .AccountMenu {
-    margin-top: 38px;
-    width: 180px;
-    padding: 15px;
-  }
-
-  .Overlay {
-    top: 102px;
+  .SearchSlot {
+    order: 4;
+    flex: 1 0 100%;
+    min-width: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .HeaderWrap {
-    padding: 8px 12px;
-  }
-
-  .HeaderBottom {
-    margin-top: 6px;
-  }
-
-  .Logo img {
-    max-width: 170px;
-  }
-
-  .HeaderActions .SignInUp {
-    font-size: 12px;
-    gap: 5px;
-  }
-
-  .AccountMenu {
-    width: 160px;
-  }
-
-  .Overlay {
-    top: 86px;
+  .Logo img,
+  .Scrolled .Logo img {
+    height: 32px;
   }
 }

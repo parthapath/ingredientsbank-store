@@ -1,207 +1,679 @@
-.PageContent {
+/* ============================================================
+   PRODUCT DETAILS — approved design: mockups/product-details.html
+   ============================================================ */
+
+/* ---------------- Breadcrumb + title ---------------- */
+
+.Crumbs {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--ink-4);
 }
 
-.Product {
-  width: 75%;
-  display: flex;
+.Crumbs a {
+  color: var(--ink-3);
+  font-weight: 500;
 }
 
-.ProductImage {
-  width: 400px;
+.Crumbs a:hover {
+  color: var(--brand-600);
 }
 
-.ProductImage img {
-  width: 100%;
-  object-fit: contain;
-}
-
-.ProductDetails {
-  width: calc(100% - 400px);
-  padding: 0 20px;
-}
-
-.ProductDetails h1 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.ProductDetails h2 {
-  margin: 10px 0 0;
-  font-size: 16px;
-  color: #666;
-  font-weight: 400;
-}
-
-.Intro {
-  margin: 20px 0 10px;
-}
-
-.Intro > div {
-  margin-top: 10px;
-}
-
-.Intro span {
+.Crumbs a.Cat {
+  color: var(--brand-600);
   font-weight: 600;
 }
 
-.LoginRegister {
-  margin-bottom: 30px;
+.Crumbs svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
 }
 
-.PurchaseWrapper {
-  margin-bottom: 30px;
+.Crumbs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.HtmlContent p {
+.Title {
+  margin: 0 0 22px;
+  font-size: clamp(1.6rem, 1.15rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* ---------------- Cards ---------------- */
+
+.Card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--sh-xs);
+}
+
+.CardTitle {
+  margin: 0 0 4px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+}
+
+/* ---------------- Top grid: image + specification ---------------- */
+
+.TopGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.MediaCard {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size; /* lets the assurance bar adapt to the card's own width */
+}
+
+/* Catalogue photos are square cut-outs on pure white, so the panel is pure
+   white too and the photo is contained, never cropped. When the card grows
+   to match the spec column, the extra height reads as clean white space. */
+.Media {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+  background: #fff;
+}
+
+.Media .MediaImage {
+  padding: 4%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.NoImage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-4);
+  font-size: var(--fs-sm);
+}
+
+.NoImage svg {
+  width: 32px;
+  height: 32px;
+}
+
+.Assurances {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.Assurances li {
+  flex: 1 1 auto; /* size to the label, so the longest one gets the room it needs */
+  min-width: 0;
+  padding: 15px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+}
+
+.Assurances li + li {
+  border-left: 1px solid var(--line);
+}
+
+.Assurances svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--brand-500);
+}
+
+/* Too narrow for icon + label on one line: stack them rather than
+   breaking a label like "Consistent Quality" across two lines */
+@container (max-width: 440px) {
+  .Assurances li {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 12px 6px;
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+
+.SpecCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.SpecCard {
+  padding: 20px 22px 6px;
+}
+
+.SpecTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.SpecTable th,
+.SpecTable td {
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  vertical-align: top;
+  text-align: left;
+}
+
+.SpecTable tr:first-child th,
+.SpecTable tr:first-child td {
+  border-top: 0;
+}
+
+/* Undo the site-wide data-table look (row borders and hover shading) */
+.SpecTable tr {
+  border-top: 0;
+}
+
+.SpecTable tr:hover {
+  background: none;
+}
+
+.SpecTable th {
+  width: 256px; /* fits the longest label, "Active Constituents / Principles", on one line */
+  padding-right: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  color: var(--brand-700);
+}
+
+/* The site's table styles size every span in a header cell to 20px */
+.SpecTable th span {
+  width: auto;
+  display: inline;
+}
+
+.SpecTable th .Lbl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.SpecTable th svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--brand-500);
+  stroke-width: 1.85;
+}
+
+.SpecTable sup a {
+  color: var(--brand-500);
+  font-weight: 700;
+}
+
+.SpecTable td {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.Code {
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich text from the admin's editor, kept compact inside a table cell */
+.Rich p,
+.Rich ul,
+.Rich ol {
   margin: 0;
 }
 
-.HtmlContent p + p {
+.Rich p + p,
+.Rich p + ul,
+.Rich ul + p {
+  margin-top: 6px;
+}
+
+.Rich ul,
+.Rich ol {
+  padding-left: 18px;
+}
+
+.Chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.Chip {
+  height: 28px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brand-100);
+  border-radius: var(--r-full);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+a.Chip:hover {
+  border-color: var(--brand-200);
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+
+.Muted {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.Origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.Origin svg {
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Benefits: green dots instead of bullets */
+.Ticks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Ticks li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.Ticks li + li {
+  margin-top: 3px;
+}
+
+.Ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-500);
+}
+
+/* Signed in: prices and Buy Now */
+.BuyCard {
+  margin-top: 16px;
+  padding: 20px 22px 22px;
+}
+
+.BuyCard > h2 {
+  margin-bottom: 16px;
+}
+
+/* ---------------- Disclaimer ---------------- */
+
+.Disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  border: 1px solid #fbe3a8;
+  border-radius: var(--r-sm);
+  background: #fffaeb;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b4a12;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.Disclaimer svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: #dc6803;
+}
+
+.Disclaimer strong {
+  color: #4a3208;
+}
+
+/* ---------------- Bottom grid: information + dossier ---------------- */
+
+.BottomGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+  /* The right column (dossier + certificates) is usually taller than General
+     Information; each card keeps its natural height. */
+  align-items: start;
+}
+
+.InfoCard,
+.DossierCard {
+  padding: 20px 24px 24px;
+}
+
+.Prose {
+  padding-top: 12px;
+}
+
+.Prose p,
+.Prose li {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.Prose p,
+.Prose ul,
+.Prose ol {
+  margin: 0;
+}
+
+.Prose p + p,
+.Prose ul + p,
+.Prose ol + p,
+.Prose p + ul,
+.Prose p + ol {
   margin-top: 10px;
 }
 
-.HtmlContent ul {
-  padding-left: 12px;
+.Prose ul {
+  padding: 0;
+  list-style: none;
 }
 
-.HtmlContent ul li {
-  list-style-type: inherit;
-  line-height: 22px;
+.Prose ul li {
+  position: relative;
+  padding-left: 18px;
 }
 
-.HtmlContent ul li + li {
-  margin-top: 10px;
+.Prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-400);
 }
 
-.Applications {
-  margin-top: 40px;
+.Prose ol {
+  padding-left: 20px;
 }
 
-.Highlights {
-  margin-top: 40px;
+.Prose h2,
+.Prose h3,
+.Prose h4 {
+  margin: 14px 0 6px;
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 
-.Documents {
-  width: 25%;
-  padding: 15px;
-  border-radius: 4px;
-  background-color: #0A0A5F;
-  color: #fff;
+.SideStack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
 }
 
-.Documents h3 {
-  margin: 0 0 10px;
+.DossierCard {
+  display: flex;
+  flex-direction: column;
 }
 
-.Documents ul li + li {
-  margin-top: 10px;
+.DossierSub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* Responsive Styles */
-
-.Documents ul li a {
-  color: #fff;
+.Count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.Documents ul li a:hover {
-  text-decoration: underline;
+.DocList {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
 }
 
-.ProductCertifications {
-  margin-top: 40px;
+.DocList li + li {
+  border-top: 1px solid var(--line);
 }
 
-.ProductEnquiry {
-  margin-top: 50px;
+/* A download link (signed in) or a sign-in button (signed out) */
+.DocList a,
+.DocList .DocRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 6px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: none;
+  color: var(--brand-700);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
 }
 
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
+.DocList a:hover,
+.DocList .DocRow:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
 
-@media (max-width: 992px) {
-  .Product {
-    width: 70%;
+.DocList span {
+  flex: 1;
+  min-width: 0;
+}
+
+.DocList svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--brand-500);
+  stroke-width: 1.85;
+}
+
+.DocList .DocAction {
+  color: var(--ink-4);
+}
+
+.DocList a:hover .DocAction {
+  color: var(--brand-500);
+}
+
+.DossierBtn {
+  width: 100%;
+  height: 50px;
+  margin-top: auto;
+  font-size: 15px;
+}
+
+.CertsCard {
+  padding: 20px 24px;
+}
+
+.DocList.CertList {
+  margin: 10px 0 6px;
+}
+
+/* Green: verified certificates, vs. blue for documents */
+.CertList svg {
+  color: var(--accent-600);
+}
+
+.Note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-4);
+}
+
+.Note svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------------- Entrance motion ---------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-
-  .Documents {
-    width: 30%;
-  }
-
-  .ProductImage {
-    width: 350px;
-  }
-
-  .ProductDetails {
-    width: calc(100% - 350px);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-@media (max-width: 768px) {
-  .PageContent {
-    flex-direction: column;
-  }
+/* "backwards", not "both": once the entrance ends the element has no
+   transform left, so it can't trap pop-ups' full-screen overlays */
+.Reveal {
+  animation: rise 0.7s var(--ease-out) backwards;
+  animation-delay: 0.05s;
+}
 
-  .Product {
-    width: 100%;
-    flex-direction: column;
-  }
+.Reveal.D2 {
+  animation-delay: 0.12s;
+}
 
-  .ProductImage {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
+.Reveal.D3 {
+  animation-delay: 0.2s;
+}
 
-  .ProductDetails {
-    width: 100%;
-    padding: 20px 0;
-  }
-
-  .ProductDetails h1 {
-    font-size: 20px;
-  }
-
-  .ProductDetails h2 {
-    font-size: 14px;
-  }
-
-  .Documents {
-    width: 100%;
-    margin-top: 20px;
-  }
-
-  .Applications,
-  .Highlights {
-    margin-top: 30px;
+@media (prefers-reduced-motion: reduce) {
+  .Reveal {
+    animation: none;
   }
 }
 
-@media (max-width: 480px) {
-  .ProductImage {
-    max-width: 100%;
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 1199px) {
+  .SpecTable th {
+    width: 214px;
+  }
+}
+
+@media (max-width: 860px) {
+  .TopGrid,
+  .BottomGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .ProductDetails {
-    padding: 15px 0;
+  .Media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .SpecCard {
+    padding: 18px 18px 4px;
   }
 
-  .ProductDetails h1 {
-    font-size: 18px;
+  /* Label above value, so long values get the full width */
+  .SpecTable tr {
+    display: block;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
   }
 
-  .ProductDetails h2 {
-    font-size: 13px;
+  .SpecTable tr:first-child {
+    border-top: 0;
   }
 
-  .Applications,
-  .Highlights {
-    margin-top: 20px;
+  .SpecTable th,
+  .SpecTable td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
   }
 
-  .Documents {
-    padding: 12px;
+  .SpecTable td {
+    margin-top: 5px;
+    padding-left: 27px;
+  }
+
+  .InfoCard,
+  .DossierCard,
+  .BuyCard {
+    padding: 18px;
   }
 }

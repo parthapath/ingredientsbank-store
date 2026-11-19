@@ -8,7 +8,7 @@ import customFetch from "@/utils/fetch.util";
 import ContinueShoppingBtn from "@/components/ContinueShoppingBtn/ContinueShoppingBtn";
 
 export const metadata = {
-  title: `Order Confirmed - ${process.env.APP_NAME}`,
+  title: "Order Confirmed",
 };
 
 const orderConfirmation = async ({ searchParams }) => {

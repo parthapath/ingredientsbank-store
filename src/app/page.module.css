@@ -1,752 +1,722 @@
 .Home {
-  background-image: url("/assets/imgs/honey-bg.jpg");
-}
-
-.Home .SubHeader {
-  width: 100%;
-  margin-top: 85px;
-  background: #0A0A5F;
-  position: fixed;
-  z-index: 9;
-}
-
-.Home .SubHeader > div {
-  height: 55px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.Home .SubHeader h1 {
-  margin: 0;
-  color: #fff;
-  font-weight: 300;
-  font-size: 32px;
-}
-
-.Home .SubTitle {
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.Home .SubTitle h2 {
-  margin: 0;
-  font-size: 26px;
-  color: #0A0A5F;
-}
-
-.Home .Intro {
-  padding: 30px 0;
-  margin-top: -5px;
-}
-
-.Home .Intro > div {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.Home .Intro h2 {
-  font-size: 62px;
-  line-height: 90px;
-  text-align: center;
-  font-weight: 700;
-  color: #0A0A5F;
-}
-
-.Home .Intro h3,
-.Home .Intro h3 a {
-  text-align: center;
-  font-size: 42px;
-  line-height: 54px;
-  font-weight: 700;
-  font-family: "Poppins", sans-serif;
-  color: #0A0A5F;
-}
-
-.Home .Intro h3 a {
-  text-decoration: underline;
-}
-
-.Home .Intro h3 a:hover {
-  color: #1919ff;
-}
-
-.Home .Intro .Countries {
-  display: flex;
-}
-
-.Home .Message {
-  background-color: #0A0A5F;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.Home .Message h3 {
-  margin: 0;
-  font-size: 2.7em;
-  font-family: "Poppins", sans-serif;
-  font-weight: 300;
-  color: #fff;
-}
-
-/* Featured Categories */
-
-.FeaturedCategories {
-  margin-top: 100px;
-}
-
-/* Bestsellers */
-
-.BestSellers {
-  margin-top: 60px;
-  margin-bottom: 60px;
-}
-
-.BestSellers .ListItems > div,
-.NewProducts .ListItems > div {
-  margin: 0 -13px;
-}
-
-.BestSellers .ListItems > div > div,
-.NewProducts .ListItems > div > div {
-  margin: 0 13px 18px;
-}
-
-.Products {
-  margin: 0 -10px;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.Products .Product {
-  width: 230px;
-  height: 380px;
-  margin: 0 10px;
-  box-shadow: 0px 3px 6px #00000012;
-  border-radius: 4px;
-  transition: all ease 0.3s;
-}
-
-.Products .Product:hover {
-  box-shadow: 0px 10px 8px #00000012;
-}
-
-.Products .Product .Image {
-  height: 250px;
-  overflow: hidden;
-}
-
-.Products .Product .Image img {
-  width: 100%;
-}
-
-.Products .Product .Desc {
-  padding: 10px;
-}
-
-.Products .Product .Desc .Name {
-  height: 90px;
-}
-
-.Products .Product h3 {
-  margin: 0;
-  font-size: 14px;
-}
-
-.Products .Product h4 {
-  margin: 10px 0 0;
-  font-size: 12px;
-  font-weight: 400;
-  color: #444;
-}
-
-.Products .Product .Login span {
-  font-size: 12px;
-  font-style: italic;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.WhyUs {
-  margin-top: 60px;
-}
-
-.WhyUs .SubTitle {
-  margin-top: 80px;
-}
-
-.WhyUs .Overview {
-  padding: 20px 0;
-  display: flex;
-  background-color: #f1f1f1;
-  border-radius: 5px;
-}
-
-.WhyUs .Overview > div {
-  width: 25%;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #0A0A5F;
-}
-
-.WhyUs .Overview > div + div {
-  border-left: 1px solid #ccc;
-}
-
-.WhyUs .Overview div > div > div:first-child {
-  font-size: 42px;
-}
-
-.WhyUs .Overview div > div:last-child {
-  margin-top: 10px;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.WhyUs .Content {
-  padding: 30px;
-  background-color: #0A0A5F;
-  border-radius: 5px;
-  color: #fff;
-}
-
-.WhyUs .Content span {
-  font-weight: 600;
-}
-
-.Cetificates {
-  padding: 40px 0;
-}
-
-.Cetificates ul {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  overflow: clip;
 }
 
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   HERO
    ============================================================ */
 
-@media (min-width: 1201px) {
-  .WhyUs p {
-    font-size: 20px;
-    line-height: 38px;
+.Hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(48px, 6vw, 96px));
+  background: var(--brand-950);
+  background-image: linear-gradient(
+    160deg,
+    #05052e 0%,
+    #0a0a5f 46%,
+    #131a86 100%
+  );
+  color: #fff;
+  isolation: isolate;
+}
+
+.HeroGlow {
+  position: absolute;
+  top: -18%;
+  right: -6%;
+  width: min(760px, 72vw);
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(22, 76, 233, 0.55) 0%,
+    rgba(18, 161, 119, 0.16) 42%,
+    transparent 68%
+  );
+  filter: blur(20px);
+}
+
+.HeroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(56px, 6vw, 92px);
+}
+
+.HeroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 11px;
+  margin-bottom: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.HeroEyebrow svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-500);
+}
+
+.HeroCopy h1 {
+  margin: 0 0 22px;
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #fff;
+  max-width: 15ch;
+}
+
+.HeroCopy h1 span {
+  display: block;
+  /* background-clip:text paints only within the element box, and the tight
+     display line-height leaves that box shorter than the glyphs — without
+     this the descenders ("y" in "rely") render clipped. The negative margin
+     cancels the padding so the line rhythm is unchanged. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  background: linear-gradient(
+    100deg,
+    #ffffff 8%,
+    #b9c8ff 48%,
+    var(--accent-500) 105%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.HeroLead {
+  max-width: 54ch;
+  margin: 0 0 34px;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.HeroActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.HeroActions :global(.btn) svg {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.HeroActions :global(.btn):hover svg {
+  transform: translateX(3px);
+}
+
+.HeroGhost {
+  height: 46px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--r-full);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.HeroGhost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.HeroRegions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.HeroRegionsLabel {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.HeroRegionsList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Hero dossier card */
+
+.HeroAside {
+  position: relative;
+}
+
+.Dossier {
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-lg);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.04)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+
+.DossierBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  margin-bottom: 16px;
+  border-radius: var(--r-full);
+  background: var(--accent-500);
+  color: #032a1e;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.DossierBadge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.DossierHead h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  color: #fff;
+}
+
+.DossierList {
+  margin: 22px 0;
+  display: grid;
+  gap: 12px;
+}
+
+.DossierList li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.DossierList svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 50%;
+  background: rgba(18, 161, 119, 0.22);
+  color: var(--accent-500);
+}
+
+.DossierFoot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.DossierFoot strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.DossierFoot span {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   CATALOGUE
+   ============================================================ */
+
+.HeadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-600);
+}
+
+.HeadLink svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.HeadLink:hover svg {
+  transform: translateX(4px);
+}
+
+.CatSkeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.CatSkeleton > div {
+  aspect-ratio: 4 / 5;
+}
+
+/* ============================================================
+   REACH / STATS
+   ============================================================ */
+
+.Reach {
+  padding: var(--section-y) 0;
+  background: var(--surface-2);
+  border-block: 1px solid var(--line);
+}
+
+.ReachInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.ReachCopy h2 {
+  max-width: 18ch;
+  margin-bottom: 18px;
+}
+
+.ReachCopy p {
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+
+.ReachCopy :global(.btn) svg {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.ReachCopy :global(.btn):hover svg {
+  transform: translateX(3px);
+}
+
+.Stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.Stat {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--sh-xs);
+  transition: transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+.Stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-md);
+}
+
+.Stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.375rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--brand-900);
+}
+
+.Stat span {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+
+.WhyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.WhyCard {
+  padding: 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out);
+}
+
+.WhyCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-200);
+  box-shadow: var(--sh-md);
+}
+
+.WhyIcon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--brand-50);
+  color: var(--brand-600);
+  transition: background-color var(--t-base) var(--ease-out),
+    color var(--t-base) var(--ease-out);
+}
+
+.WhyIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.WhyCard:hover .WhyIcon {
+  background: var(--brand-900);
+  color: #fff;
+}
+
+.WhyCard h3 {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+}
+
+.WhyCard p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   QUALITY
+   ============================================================ */
+
+.Quality {
+  padding: var(--section-y) 0;
+  background: var(--brand-950);
+  background-image: radial-gradient(
+      800px 400px at 8% 0%,
+      rgba(22, 76, 233, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 380px at 100% 100%,
+      rgba(18, 161, 119, 0.18),
+      transparent 62%
+    );
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.Quality h2,
+.Quality h3 {
+  color: #fff;
+}
+
+.QualityHead p {
+  max-width: 46ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--fs-lead);
+}
+
+.Process {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.ProcessStep {
+  padding: 30px 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  transition: background var(--t-base) var(--ease-out);
+}
+
+.ProcessStep:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.ProcessNum {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-500);
+}
+
+.ProcessStep h3 {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+}
+
+.ProcessStep p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.CertGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.CertGrid li {
+  padding: 22px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-md);
+  background: #fff;
+  transition: box-shadow var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.CertGrid li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+.CertGrid img {
+  width: auto;
+  max-height: 46px;
+  object-fit: contain;
+}
+
+.CertGrid span {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+
+.Cta {
+  padding: var(--section-y) 0;
+}
+
+.CtaCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(32px, 4vw, 60px);
+  border-radius: var(--r-xl);
+  background: linear-gradient(120deg, var(--brand-900), var(--brand-600) 88%);
+  color: #fff;
+  box-shadow: var(--sh-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.CtaCard::after {
+  content: "";
+  position: absolute;
+  right: -12%;
+  bottom: -70%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(18, 161, 119, 0.4),
+    transparent 66%
+  );
+  pointer-events: none;
+}
+
+.CtaCard :global(.eyebrow) {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.CtaCard h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  max-width: 20ch;
+}
+
+.CtaCard p {
+  max-width: 56ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+
+.CtaActions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.CtaActions > * {
+  justify-content: center;
+}
+
+.CtaActions :global(.btn) svg {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.CtaActions :global(.btn):hover svg {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .HeroInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .HeroAside {
+    max-width: 520px;
+  }
+
+  .WhyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .Process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .CertGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ReachInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .CtaCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .CtaActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .CtaActions > * {
+    flex: 1 1 200px;
   }
 }
 
-@media (max-width: 1200px) {
-  .MainSlider {
-    height: auto;
+@media (max-width: 720px) {
+  .HeroCopy h1 {
+    max-width: none;
   }
 
-  .Home .SubHeader h1 {
-    font-size: 24px;
+  .Dossier {
+    padding: 24px;
   }
 
-  .Home .Intro {
-    padding: 25px 0;
+  .WhyGrid,
+  .Stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .Home .Intro h2 {
-    font-size: 42px;
-    line-height: 60px;
+  .Process {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .Home .Intro h3,
-  .Home .Intro h3 a {
-    font-size: 28px;
-    line-height: 40px;
+  .CertGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .Home .Intro .Countries {
-    margin: 30px 0;
+  .QualityHead p {
+    font-size: var(--fs-body);
   }
 
-  .Home .Message h3 {
-    font-size: 2em;
+  .HeroRegions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
-  .Home .SubTitle h2 {
-    font-size: 24px;
-  }
-
-  .FeaturedCategories {
-    margin-top: 60px;
-  }
-
-  .Products .Product {
-    width: calc(25% - 20px);
-    height: auto;
-  }
-
-  .Products .Product .Image {
-    height: 220px;
-  }
-
-  .Products .Product .Desc .Name {
-    height: auto;
-    min-height: 60px;
-  }
-
-  .BestSellers,
-  .WhyUs {
-    margin-top: 50px;
-  }
-
-  .BestSellers {
-    margin-bottom: 50px;
-  }
-
-  .WhyUs .SubTitle {
-    margin-top: 50px;
-  }
-
-  .WhyUs p {
-    font-size: 16px;
-    line-height: 30px;
-  }
-
-  .WhyUs .Overview div > div > div:first-child {
-    font-size: 36px;
-  }
-
-  .WhyUs .Overview div > div:last-child {
-    font-size: 14px;
-    line-height: 20px;
-  }
-}
-
-@media (max-width: 992px) {
-  .MainSlider {
-    height: auto;
-  }
-
-  .Home {
-    padding-top: 98px;
-  }
-
-  .Home .SubHeader {
-    position: relative;
-    margin-top: 0;
-    z-index: 1;
-  }
-
-  .Home .SubHeader > div {
-    height: 40px;
-  }
-
-  .Home :global(.page-content) {
-    padding-top: 0;
-  }
-
-  .Home .SubHeader h1 {
-    font-size: 20px;
-  }
-
-  .Home .Intro {
-    padding: 20px 0;
-  }
-
-  .Home .Intro h2 {
-    font-size: 36px;
-    line-height: 52px;
-  }
-
-  .Home .Intro h3,
-  .Home .Intro h3 a {
-    font-size: 24px;
-    line-height: 34px;
-  }
-
-  .Home .Intro .Countries {
-    margin: 25px 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .Home .Message {
-    height: 60px;
-    padding: 0 15px;
-  }
-
-  .Home .Message h3 {
-    font-size: 1.8em;
-    text-align: center;
-  }
-
-  .Home .SubTitle h2 {
-    font-size: 22px;
-  }
-
-  .FeaturedCategories {
-    margin-top: 50px;
-  }
-
-  .Products {
-    margin: 0 -6px;
-  }
-
-  .Products .Product {
-    width: calc(33.33% - 12px);
-    height: auto;
-    margin: 0 6px 12px;
-  }
-
-  .Products .Product .Image {
-    height: 200px;
-  }
-
-  .Products .Product .Desc .Name {
-    height: auto;
-    min-height: 60px;
-  }
-
-  .BestSellers,
-  .FeaturedCategories,
-  .WhyUs {
-    margin-top: 40px;
-  }
-
-  .BestSellers {
-    margin-bottom: 40px;
-  }
-
-  .WhyUs .SubTitle {
-    margin-top: 40px;
-  }
-
-  .WhyUs p {
-    font-size: 15px;
-    line-height: 26px;
-  }
-
-  .WhyUs .Content {
-    padding: 20px;
-  }
-
-  .Cetificates {
-    padding: 25px 0;
-  }
-
-  .Cetificates ul {
-    justify-content: center;
-    gap: 0;
-  }
-
-  .Cetificates ul li {
-    margin: 8px 12px;
-    flex: 0 0 auto;
-  }
-
-  .Cetificates ul li img {
-    max-width: 90px;
-    height: auto;
-  }
-
-  .WhyUs .Overview {
-    flex-wrap: nowrap;
-  }
-
-  .WhyUs .Overview > div {
-    width: 20%;
-    padding: 10px 8px;
-  }
-
-  .WhyUs .Overview div > div > div:first-child {
-    font-size: 32px;
-  }
-
-  .WhyUs .Overview div > div:last-child {
-    font-size: 12px;
-    line-height: 18px;
-  }
-}
-
-@media (max-width: 768px) {
-  .MainSlider {
-    height: auto;
-  }
-
-  .Home {
-    padding-top: 98px;
-  }
-
-  .Home .SubHeader {
-    position: relative;
-    margin-top: 0;
-    z-index: 1;
-  }
-
-  .Home .SubHeader > div {
-    height: 40px;
-  }
-
-  .Home .SubHeader h1 {
-    font-size: 16px;
-  }
-
-  .Home :global(.page-content) {
-    padding-top: 0;
-  }
-
-  .Home .Intro h2 {
-    font-size: 36px;
-    line-height: 52px;
-  }
-
-  .Home .Intro h3,
-  .Home .Intro h3 a {
-    font-size: 24px;
-    line-height: 34px;
-  }
-
-  .Home .Intro .Countries {
-    margin: 30px 0;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .Home .Message {
-    height: 60px;
-    padding: 0 15px;
-  }
-
-  .Home .Message h3 {
-    font-size: 1.8em;
-    text-align: center;
-  }
-
-  .Home .SubTitle h2 {
-    font-size: 20px;
-  }
-
-  .FeaturedCategories {
-    margin-top: 40px;
-  }
-
-  .Products {
-    margin: 0 -6px;
-  }
-
-  .Products .Product {
-    width: calc(50% - 12px);
-    margin: 0 6px 12px;
-  }
-
-  .BestSellers,
-  .FeaturedCategories,
-  .WhyUs {
-    margin-top: 40px;
-  }
-
-  .BestSellers {
-    margin-bottom: 40px;
-  }
-
-  .WhyUs .SubTitle {
-    margin-top: 40px;
-  }
-
-  .WhyUs .Overview {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .WhyUs .Overview > div {
-    width: 33.33%;
-    padding: 10px 6px;
-  }
-
-  .WhyUs .Overview div > div > div:first-child {
-    font-size: 28px;
-  }
-
-  .WhyUs .Overview div > div:last-child {
-    font-size: 11px;
-    line-height: 16px;
-  }
-
-  .WhyUs .Overview div:nth-child(4) {
-    border-left: 0;
-  }
-
-  .WhyUs .Content {
-    padding: 20px;
-  }
-
-  .WhyUs p {
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .Cetificates {
-    padding: 25px 0;
-  }
-
-  .Cetificates ul {
-    justify-content: center;
-    gap: 0;
-  }
-
-  .Cetificates ul li {
-    margin: 8px 12px;
-    flex: 0 0 auto;
-  }
-
-  .Cetificates ul li img {
-    max-width: 90px;
-    height: auto;
+  .MarqueeTrack {
+    animation-duration: 26s;
   }
 }
 
 @media (max-width: 480px) {
-  .MainSlider {
-    height: auto;
+  .HeroActions {
+    width: 100%;
   }
 
-  .Home {
-    padding-top: 89px;
-  }
-
-  .Home .SubHeader {
-    margin-top: 0;
-  }
-
-  .Home .SubHeader > div {
-    height: 36px;
-  }
-
-  .Home .SubHeader h1 {
-    font-size: 14px;
-  }
-
-  .Home :global(.page-content) {
-    padding-top: 0;
-  }
-
-  .Home .Intro {
-    padding: 15px 0;
-  }
-
-  .Home .Intro h2 {
-    font-size: 24px;
-    line-height: 34px;
-  }
-
-  .Home .Intro h3,
-  .Home .Intro h3 a {
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  .Home .Intro .Countries {
-    margin: 15px 0;
-    flex-wrap: wrap;
+  .HeroActions > * {
+    flex: 1 1 100%;
     justify-content: center;
-    gap: 10px;
   }
 
-  .Home .Message {
-    height: auto;
-    min-height: 44px;
-    padding: 8px 15px;
-  }
-
-  .Home .Message h3 {
-    font-size: 1.1em;
-  }
-
-  .Home .SubTitle h2 {
-    font-size: 18px;
-  }
-
-  .FeaturedCategories {
-    margin-top: 25px;
-  }
-
-  .Products {
-    margin: 0 -4px;
-  }
-
-  .Products .Product {
-    width: calc(50% - 8px);
-    margin: 0 4px 10px;
-    height: auto;
-  }
-
-  .Products .Product .Image {
-    height: 150px;
-  }
-
-  .Products .Product .Desc .Name {
-    height: auto;
-    min-height: 50px;
-  }
-
-  .Products .Product h3 {
-    font-size: 12px;
-  }
-
-  .Products .Product h4 {
-    font-size: 11px;
-  }
-
-  .BestSellers,
-  .FeaturedCategories,
-  .WhyUs {
-    margin-top: 30px;
-  }
-
-  .BestSellers {
-    margin-bottom: 30px;
-  }
-
-  .WhyUs .SubTitle {
-    margin-top: 30px;
-  }
-
-  .WhyUs .Overview div > div > div:first-child {
-    font-size: 28px;
-  }
-
-  .WhyUs .Overview div > div:last-child {
-    font-size: 13px;
-    line-height: 18px;
-  }
-
-  .WhyUs p {
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .WhyUs .Content {
-    padding: 15px;
-  }
-
-  .Cetificates {
-    padding: 15px 0;
-  }
-
-  .Cetificates ul li {
-    margin: 6px 8px;
-  }
-
-  .Cetificates ul li img {
-    max-width: 70px;
-    height: auto;
+  .CtaActions > * {
+    flex: 1 1 100%;
   }
 }

@@ -1,30 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
+import { LuArrowUpRight } from "react-icons/lu";
 
 import styles from "./Category.module.css";
 
 const Category = ({ category }) => {
+  const href = `/products?categories=${encodeURIComponent(category.name)}`;
+
   return (
-    <div className={styles.Category} key={category.id}>
+    <Link href={href} className={styles.Category}>
       <div className={styles.Image}>
-        <Link href={`/products?categories=${category.name}`}>
-          <Image
-            src={category.photo}
-            width={230}
-            height={230}
-            alt={category.name}
-            loading="lazy"
-          />
-        </Link>
+        <Image
+          src={category.photo}
+          width={420}
+          height={420}
+          alt=""
+          loading="lazy"
+        />
+        <span className={styles.Scrim} aria-hidden="true" />
       </div>
       <div className={styles.Desc}>
-        <h3>
-          <Link href={`/products?categories=${category.name}`}>
-            {category.name}
-          </Link>
-        </h3>
+        <h3>{category.name}</h3>
+        <span className={styles.Arrow} aria-hidden="true">
+          <LuArrowUpRight />
+        </span>
       </div>
-    </div>
+    </Link>
   );
 };
 

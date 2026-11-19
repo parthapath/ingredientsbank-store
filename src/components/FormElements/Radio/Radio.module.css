@@ -1,24 +1,23 @@
 .Radio {
   width: 100%;
-  display: block;
+  display: flex;
+  align-items: center;
   position: relative;
-  padding-left: 30px;
+  padding-left: 28px;
+  min-height: 20px;
   cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
-  line-height: 20px;
 }
 
 .Radio .ControlLabel {
   margin: 0;
   padding: 0;
-  font-size: 14px;
+  font-size: 0.9063rem;
+  font-weight: 500;
+  color: var(--ink-2);
   cursor: pointer;
 }
 
-/* Hide the browser's default radio button */
 .Radio input {
   position: absolute;
   opacity: 0;
@@ -27,41 +26,49 @@
   width: 0;
 }
 
-/* Create a custom radio button */
 .Radio .Checkmark {
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 0;
-  height: 20px;
-  width: 20px;
-  background-color: transparent;
+  transform: translateY(-50%);
+  height: 19px;
+  width: 19px;
+  background-color: var(--surface);
   border-radius: 50%;
-  border: 1px solid hsl(0, 0%, 80%);
+  border: 1.5px solid var(--line-2);
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
 }
 
-/* Create the indicator (the dot/circle - hidden when not checked) */
+.Radio:hover .Checkmark {
+  border-color: var(--brand-400);
+}
+
 .Radio .Checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
-/* Show the indicator (dot/circle) when checked */
-.Radio input:checked~.Checkmark {
-  background-color: #0A0A5F;
-  border-color: #0A0A5F;
+.Radio input:checked ~ .Checkmark {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
 }
 
-.Radio input:checked~.Checkmark:after {
+.Radio input:focus-visible ~ .Checkmark {
+  box-shadow: var(--ring);
+}
+
+.Radio input:checked ~ .Checkmark:after {
   display: block;
 }
 
-/* Style the indicator (dot/circle) */
 .Radio .Checkmark:after {
-  top: 4px;
-  left: 4px;
-  width: 10px;
-  height: 10px;
+  top: 4.25px;
+  left: 4.25px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #fff;
 }

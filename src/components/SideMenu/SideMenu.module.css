@@ -1,56 +1,85 @@
 .SideMenu {
-  width: 300px;
+  width: 268px;
   flex-shrink: 0;
-  border-radius: 3px;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--navbar-h) + 24px);
 }
 
 .UserName {
-  padding: 15px;
+  padding: 18px;
   display: flex;
-  background-color: #fff;
   align-items: center;
-  border-radius: 3px;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
 }
 
-.UserName > div:last-child {
-  margin-left: 10px;
+.UserName > div:first-child {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  flex: none;
 }
 
 .UserName > div:last-child div:first-child {
-  font-size: 12px;
+  font-size: var(--fs-xs);
+  color: var(--ink-4);
 }
 
 .UserName > div:last-child div:last-child {
-  margin-top: 3px;
-  font-size: 16px;
-  font-weight: 600;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--ink);
 }
 
 .UserName svg {
-  width: 40px;
-  height: 40px;
+  width: 22px;
+  height: 22px;
 }
 
 .Menu {
-  margin-top: 20px;
-  background-color: #fff;
-  border-radius: 3px;
+  margin-top: 12px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+}
+
+.Menu li + li {
+  margin-top: 1px;
 }
 
 .Menu a {
-  padding: 15px;
+  padding: 11px 14px;
   display: block;
-  transition: all ease 0.2s;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: 0.9063rem;
+  font-weight: 550;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.Menu a:hover {
+  background-color: var(--surface-2);
+  color: var(--brand-700);
+}
+
+.Menu a.Active {
+  background-color: var(--brand-900);
+  color: #fff;
   font-weight: 600;
 }
 
-.Menu a:hover,
-.Menu a.Active {
-  background-color: #0A0A5F;
-  color: #fff;
-}
-
 /* Mobile top bar — hidden on desktop */
+
 .MobileBar {
   display: none;
 }
@@ -58,131 +87,135 @@
 .MobileBarLeft {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .MobileAvatar {
-  width: 36px;
-  height: 36px;
-  color: #0A0A5F;
+  width: 34px;
+  height: 34px;
+  color: var(--brand-700);
   flex-shrink: 0;
 }
 
 .MobileGreeting {
-  font-size: 11px;
-  color: #777;
+  font-size: var(--fs-xs);
+  color: var(--ink-4);
 }
 
 .MobileCurrentPage {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: #0A0A5F;
+  color: var(--ink);
 }
 
 .MenuToggle {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background-color: #0A0A5F;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-family: "Poppins", sans-serif;
-  font-weight: 500;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-full);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-/* Drawer header (close button row) — hidden on desktop */
+/* Drawer header — hidden on desktop */
+
 .DrawerHeader {
   display: none;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 15px;
-  background-color: #0A0A5F;
-  color: #fff;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface);
 }
 
 .DrawerUser {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 
 .DrawerUser svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  color: var(--brand-700);
 }
 
 .DrawerClose {
-  background: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   border: none;
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 17px;
   line-height: 1;
-  padding: 0 4px;
+  cursor: pointer;
 }
 
-/* Backdrop — only shown on mobile */
 .Backdrop {
   display: none;
 }
 
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE
    ============================================================ */
 
 @media (max-width: 992px) {
   .SideMenu {
-    width: 240px;
+    width: 232px;
   }
 }
 
 @media (max-width: 768px) {
-  /* Show the mobile top bar */
   .MobileBar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 12px 0 16px;
+    padding: 0 0 18px;
     margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
   }
 
-  /* Backdrop */
   .Backdrop {
     display: block;
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.5);
-    z-index: 300;
+    z-index: 320;
   }
 
-  /* Sidebar becomes a slide-in drawer */
   .SideMenu {
     position: fixed;
     top: 0;
     left: 0;
-    width: 280px;
+    width: min(300px, 86vw);
     height: 100dvh;
     overflow-y: auto;
-    z-index: 301;
+    z-index: 321;
     border-radius: 0;
-    background-color: #fff;
+    background-color: var(--surface);
+    box-shadow: var(--sh-xl);
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.34s var(--ease-out);
   }
 
   .Open {
     transform: translateX(0);
   }
 
-  /* Show drawer header, hide desktop user greeting */
   .DrawerHeader {
     display: flex;
     position: sticky;
@@ -196,31 +229,8 @@
 
   .Menu {
     margin-top: 0;
+    border: 0;
     border-radius: 0;
-  }
-
-  .Menu a {
-    padding: 14px 15px;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 10px;
   }
 }
-
-@media (max-width: 480px) {
-  .DrawerHeader {
-    padding: 11px 15px;
-  }
-
-  .SideMenu {
-    width: 260px;
-  }
-
-  .MobileCurrentPage {
-    font-size: 14px;
-  }
-
-  .MenuToggle {
-    font-size: 13px;
-    padding: 7px 12px;
-  }
-}
-

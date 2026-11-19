@@ -1,32 +1,73 @@
 .NewsLetterForm {
-  width: 360px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.NewsLetterForm form {
+  position: relative;
+}
+
+.NewsLetterForm .FormBody {
+  display: block;
 }
 
 .NewsLetterForm .FormBody > div {
   width: 100%;
-  min-height: 80px;
-  padding-top: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.NewsLetterForm .FormBody label {
+  display: none;
 }
 
 .NewsLetterForm .FormBody input {
-  background-color: #fff;
-  border: 0;
+  height: 48px;
+  padding: 0 112px 0 16px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
 }
 
-/* Responsive Styles */
+.NewsLetterForm .FormBody input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
 
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
+.NewsLetterForm .FormBody input:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
 
-@media (max-width: 768px) {
+.NewsLetterForm .FormBody input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.NewsLetterForm .FormActions {
+  margin: 0;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.NewsLetterForm .FormActions button {
+  height: 38px;
+  padding: 0 15px;
+  font-size: var(--fs-xs);
+}
+
+/* Validation message sits under the pill */
+.NewsLetterForm .FormBody > div > div:last-child {
+  padding-left: 16px;
+}
+
+@media (max-width: 560px) {
   .NewsLetterForm {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .NewsLetterForm .FormBody > div {
-    min-height: 60px;
+    max-width: 100%;
   }
 }

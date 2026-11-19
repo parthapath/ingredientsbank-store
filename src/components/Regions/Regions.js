@@ -68,9 +68,6 @@ const Regions = () => {
   return (
     <>
       {regionsList}
-      <div className={styles.Region}>
-        EU <span>Coming Soon</span>
-      </div>
     </>
   );
 };

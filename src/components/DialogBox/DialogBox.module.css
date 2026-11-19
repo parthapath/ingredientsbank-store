@@ -1,31 +1,23 @@
 .Body {
-    margin-top: 10px;
+  margin-top: 4px;
+  color: var(--ink-2);
+  line-height: 1.7;
 }
 
 .Footer {
-    margin-top: 30px;
+  margin-top: 26px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .Footer button + button {
-    margin-left: 10px
+  margin-left: 0;
 }
-
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
 
 @media (max-width: 480px) {
   .Footer {
     margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .Footer button + button {
-    margin-left: 0;
   }
 
   .Footer button {

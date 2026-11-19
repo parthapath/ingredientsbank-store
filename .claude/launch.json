@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "store",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "store-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "D:/Work/Projects/Novel Nutrients Ingredients E-Commerce/ingredientsbank-store-web-services",
+        "run",
+        "start"
+      ],
+      "port": 3002
+    }
+  ]
+}

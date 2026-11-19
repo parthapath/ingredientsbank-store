@@ -71,7 +71,7 @@ const ResetPassword = () => {
 
   return (
     <>
-      <title>Reset Password - Ingredients Bank</title>
+      <title>Reset Password | Ingredients Bank</title>
       <div className={["page-wrapper", styles.Account].join(" ")}>
         <div className={["container", styles.Container].join(" ")}>
           <div className={styles.Content}>

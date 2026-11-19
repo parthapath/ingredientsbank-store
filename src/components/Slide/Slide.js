@@ -1,36 +1,11 @@
 "use client";
-import { motion, useInView, useAnimation } from "framer-motion";
-import { useRef, useEffect } from "react";
+import Reveal from "../Reveal/Reveal";
 
-export default function Slide({ children, delay }) {
-  const ref = useRef(null);
-  const isInview = useInView(ref, { once: true });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (isInview) {
-      controls.start("visible");
-    }
-  }, [isInview]);
-
+/* Kept for backwards compatibility — now delegates to the shared Reveal. */
+export default function Slide({ children, delay = 0, className }) {
   return (
-    <motion.div
-      ref={ref}
-      variants={{
-        hidden: { opacity: 0, translateY: 40 },
-        visible: { opacity: 1, translateY: 0 },
-      }}
-      transition={{
-        type: "spring",
-        duration: 0.3,
-        damping: 8,
-        delay: delay,
-        stiffness: 100,
-      }}
-      initial="hidden"
-      animate={controls}
-    >
+    <Reveal variant="up" delay={delay} className={className}>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }

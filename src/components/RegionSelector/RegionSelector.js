@@ -10,6 +10,7 @@ import Image from "next/image";
 
 import useOutsideClick from "@/utils/OutsideClick.util";
 import { useAuth } from "@/hooks/useAuth";
+import { readRegion } from "@/utils/region";
 
 import styles from "./RegionSelector.module.css";
 
@@ -29,21 +30,19 @@ const RegionSelector = () => {
       .get("/regions")
       .then((response) => {
         setRegions(response.data);
-        let defaultRegion = response.data[0];
-        if (isAuthenticated) {
-          defaultRegion = response.data.find(
-            (region) => region.selected_region
-          );
+        // Signed in: the region saved on the account. Without one (or when
+        // signed out): the region picked earlier, else the first region.
+        const saved = isAuthenticated
+          ? response.data.find((region) => region.selected_region)
+          : null;
+        const defaultRegion = saved || readRegion() || response.data[0];
+        if (isAuthenticated && defaultRegion) {
           Cookies.set("region", JSON.stringify(defaultRegion));
-        }
-        const regionObj = Cookies.get("region");
-        if (!isAuthenticated && regionObj) {
-          defaultRegion = JSON.parse(regionObj);
         }
         setSelectedRegion(defaultRegion);
       })
       .catch((error) => {
-        setError(error.response.data);
+        setError(error.response ? error.response.data : error.message);
       });
   }, []);
 
@@ -67,7 +66,7 @@ const RegionSelector = () => {
   const styleRegionMenu = {
     opacity: showRegionSelector ? "1" : "0",
     visibility: showRegionSelector ? "visible" : "hidden",
-    top: showRegionSelector ? "9px" : "0",
+    transform: showRegionSelector ? "translateY(0)" : "translateY(-6px)",
   };
 
   const handleRegionSelector = () => {
@@ -108,72 +107,67 @@ const RegionSelector = () => {
     <div className={styles.RegionSelectorWrapper}>
       {selectedRegion ? (
         <div className={styles.RegionSelector} ref={refRegionMenu}>
-          <div
+          <button
+            type="button"
             className={[
               styles.Selector,
               showRegionSelector ? styles["Active"] : "",
             ].join(" ")}
             onClick={() => handleRegionSelector()}
+            aria-expanded={showRegionSelector}
+            aria-label={`Shipping region: ${selectedRegion.name}`}
           >
-            <div className={styles.Flag}>
+            <span className={styles.ShipTo}>Ship to</span>
+            <span className={styles.Flag}>
               <Image
                 src={selectedRegion.icon}
                 width={22}
                 height={22}
-                alt={selectedRegion.name}
+                alt=""
                 loading="lazy"
               />
-            </div>
-            <div className={styles.RegionName}>{selectedRegion.name}</div>
-            <div className={styles.Currency}>
-              <div className={styles.CurrencySymbol}>
-                {selectedRegion.currencySymbol}
-              </div>
-              <div className={styles.CurrencyName}>
+            </span>
+            <span className={styles.RegionName}>{selectedRegion.name}</span>
+            <span className={styles.Currency}>
+              <span className={styles.CurrencyName}>
                 {selectedRegion.currency}
-              </div>
-            </div>
-            <div className={styles.Indicator}>
+              </span>
+            </span>
+            <span className={styles.Indicator}>
               {!showRegionSelector ? (
                 <MdOutlineKeyboardArrowDown />
               ) : (
                 <MdOutlineKeyboardArrowUp />
               )}
-            </div>
-          </div>
+            </span>
+          </button>
           <div className={styles.Regions} style={styleRegionMenu}>
             {regions.length
               ? regions.map((item, i) => {
                   if (item.id !== selectedRegion.id) {
                     return (
-                      <div
+                      <button
+                        type="button"
                         className={styles.Region}
                         onClick={() => handleSelectRegion(item)}
                         key={i}
                       >
-                        <div className={styles.RegionName}>
-                          <div className={styles.Flag}>
+                        <span className={styles.RegionName}>
+                          <span className={styles.Flag}>
                             <Image
                               src={item.icon}
                               width={22}
                               height={22}
-                              alt={item.name}
+                              alt=""
                               loading="lazy"
                             />
-                          </div>
-                          <div className={styles.Name}>{item.name}</div>
-                        </div>
-                        <div className={styles.Currency}>
-                          {item.currencySymbol ? (
-                            <div className={styles.CurrencySymbol}>
-                              {item.currency}
-                            </div>
-                          ) : null}
-                          <div className={styles.CurrencyName}>
-                            {item.currency}
-                          </div>
-                        </div>
-                      </div>
+                          </span>
+                          <span className={styles.Name}>{item.name}</span>
+                        </span>
+                        <span className={styles.CurrencyName}>
+                          {item.currency}
+                        </span>
+                      </button>
                     );
                   }
                 })

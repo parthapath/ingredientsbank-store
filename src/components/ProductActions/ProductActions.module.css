@@ -1,0 +1,71 @@
+.ProductActions {
+  margin-top: 16px;
+}
+
+/* Request Sample · Request Quote · Add to Enquiry, equal widths */
+.Buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.Buttons button {
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  border-width: 1.5px;
+}
+
+.Buttons svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.Navy {
+  box-shadow: var(--sh-sm);
+}
+
+.Blue {
+  box-shadow: 0 8px 20px -10px rgba(22, 76, 233, 0.8);
+}
+
+.Ghost {
+  border-color: var(--brand-300);
+  background: #fff;
+  color: var(--brand-700);
+}
+
+.Ghost:hover {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.Hint {
+  margin: 12px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.Hint button,
+.Hint a {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--brand-600);
+  cursor: pointer;
+}
+
+.Hint button:hover,
+.Hint a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .Buttons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

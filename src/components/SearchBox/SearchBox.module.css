@@ -1,11 +1,11 @@
 .SearchBox {
   position: relative;
+  z-index: 6;
 }
 
 .SearchForm {
-  width: 560px;
+  width: clamp(178px, 17vw, 276px);
   display: flex;
-  border-radius: 4px;
 }
 
 .SearchInput {
@@ -14,190 +14,125 @@
 }
 
 .SearchInput input {
-  height: 44px;
-  padding: 0 70px 0 20px;
-  font-size: 14px;
-  background-repeat: no-repeat;
-  background-position: center right;
-  border-radius: 22px;
-  background-color: #f7f7f7;
-  transition: all ease 0.3s;
+  width: 100%;
+  height: 42px;
+  padding: 0 44px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.875rem;
+  transition: border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.SearchInput input::placeholder {
+  color: var(--ink-4);
+}
+
+.SearchInput input:hover {
+  border-color: var(--line-2);
+}
+
+.SearchInput input:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--brand-400);
+  box-shadow: var(--ring);
 }
 
 .SubmitBtn {
-  width: 63px;
-  height: 36px;
-  border-radius: 21px;
-  background-color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: transparent;
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: 5px;
+  right: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all ease 0.3s;
+  color: var(--ink-3);
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
 }
 
 .SubmitBtn:hover {
-  box-shadow: 0px 3px 6px #0000000f;
+  background-color: var(--brand-900);
+  color: #fff;
 }
 
 .SubmitBtn svg {
-  width: 18px;
-  height: 18px;
-  color: #0A0A5F;
+  width: 16px;
+  height: 16px;
 }
 
 .SearchResults {
-  width: 560px;
-  margin-top: 58px;
-  background-color: #fff;
-  box-shadow: 0px 3px 6px #0000000f;
+  width: 100%;
+  min-width: 300px;
+  padding: 6px;
+  margin-top: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-lg);
   position: absolute;
+  top: 100%;
+  /* Anchored right so the 300px panel grows inwards and cannot
+     run off-screen when the input is narrow at mid widths. */
+  right: 0;
   z-index: 99;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition: opacity var(--t-base) var(--ease-out),
+    visibility var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.SearchResults .Results {
+  max-height: 340px;
+  overflow-y: auto;
 }
 
 .SearchResults .Results li {
-  padding: 10px 20px;
-  transition: all ease 0.3s;
-  display: block;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
   cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
 }
 
 .SearchResults .Results li:hover {
-  background-color: #f0f0f0;
+  background-color: var(--surface-2);
+  color: var(--brand-700);
 }
 
 .Overlay {
-  position: fixed;
-  width: 100%;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.3);
-  left: 0;
-  top: 85px;
-  z-index: 8;
-}
-
-/* Responsive Styles */
-@media (max-width: 1200px) {
-  .SearchForm {
-    width: 420px;
-  }
-
-  .SearchResults {
-    width: 420px;
-  }
+  display: none;
 }
 
 @media (max-width: 992px) {
-  .SearchBox {
-    flex: 1;
-    min-width: 0;
-  }
-
   .SearchForm {
     width: 100%;
-    max-width: 100%;
-  }
-
-  .SearchResults {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 48px;
   }
 
   .SearchInput input {
-    height: 30px;
-    font-size: 13px;
-    padding: 0 60px 0 15px;
+    height: 38px;
+    font-size: 0.875rem;
   }
 
   .SubmitBtn {
-    width: 56px;
-    height: 26px;
-    top: 2px;
-    right: 2px;
+    width: 28px;
+    height: 28px;
+    top: 5px;
   }
 
-  .SubmitBtn svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .Overlay {
-    top: 102px;
-  }
-}
-
-@media (max-width: 768px) {
-  .SearchBox {
-    flex: 1;
+  .SearchResults {
     min-width: 0;
-  }
-
-  .SearchForm {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .SearchResults {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 48px;
-  }
-
-  .SearchInput input {
-    height: 30px;
-    font-size: 13px;
-    padding: 0 60px 0 15px;
-  }
-
-  .SubmitBtn {
-    width: 56px;
-    height: 26px;
-    top: 2px;
-    right: 2px;
-  }
-
-  .SubmitBtn svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .Overlay {
-    top: 102px;
-  }
-}
-
-@media (max-width: 480px) {
-  .SearchInput input {
-    height: 30px;
-    font-size: 13px;
-    padding: 0 60px 0 15px;
-  }
-
-  .SubmitBtn {
-    width: 56px;
-    height: 26px;
-    top: 2px;
-    right: 2px;
-    border-radius: 14px;
-  }
-
-  .SubmitBtn svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .SearchResults {
-    margin-top: 44px;
-  }
-
-  .Overlay {
-    top: 86px;
   }
 }

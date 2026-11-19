@@ -31,8 +31,10 @@ const Slides = () => {
     fetchData();
   }, []);
 
+  if (!slides.length) return null;
+
   return (
-    <div>
+    <>
       {slides.length ? (
         <Swiper
           navigation={true}
@@ -65,7 +67,7 @@ const Slides = () => {
           })}
         </Swiper>
       ) : null}
-    </div>
+    </>
   );
 };
 

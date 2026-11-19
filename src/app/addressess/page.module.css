@@ -1,18 +1,21 @@
 .Addressess {
-  background-color: #f1f3f6;
+  background-color: var(--surface-2);
 }
 
 .Container {
   display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .Content {
   width: 100%;
-  padding: 20px;
-  margin-left: 20px;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
   background-color: #fff;
-  border-radius: 3px;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
 }
 
 .PageHeader {
@@ -31,7 +34,7 @@
 }
 
 .AddNew:hover {
-  color: #0A0A5F;
+  color: var(--brand-900);
 }
 
 .AddNew svg {
@@ -48,13 +51,13 @@
 .AddressessList .AddressWrapper {
   padding: 20px;
   margin-bottom: 10px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   position: relative;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--line);
 }
 
 .AddressessList .AddressWrapper.Active {
-  background-color: #fff7ea;
+  background-color: var(--brand-50);
 }
 
 .AddressessList .AddressWrapper .Name {
@@ -68,7 +71,7 @@
 }
 
 .AddressessList .AddressWrapper .Name div:nth-child(2) {
-  color: #999;
+  color: var(--ink-4);
 }
 
 .AddressessList .AddressWrapper .Address {
@@ -88,7 +91,7 @@
 }
 
 .AddressWrapper .Actions .Action:hover {
-  color: #3E9538;
+  color: var(--accent-600);
 }
 
 .AddressWrapper .Actions .Action + .Action {
@@ -152,4 +155,57 @@
   .AddressWrapper .Actions {
     font-size: 12px;
   }
+}
+
+
+/* --- Design-system refinements --- */
+
+.Content h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.PageHeader {
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.AddNew {
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--brand-600);
+}
+
+.AddNew svg {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+}
+
+.AddressessList .AddressWrapper {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+.AddressessList .AddressWrapper:hover {
+  border-color: var(--brand-200);
+  box-shadow: var(--sh-sm);
+}
+
+.AddressessList .AddressWrapper.Active {
+  border-color: var(--brand-300);
+  background-color: var(--brand-50);
+}
+
+.AddressessList .AddressWrapper .Address {
+  line-height: 1.65;
+  color: var(--ink-3);
 }

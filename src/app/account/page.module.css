@@ -1,18 +1,21 @@
 .Account {
-  background-color: #f1f3f6;
+  background-color: var(--surface-2);
 }
 
 .Account .Container {
   display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .Content {
   width: 100%;
-  padding: 20px;
-  margin-left: 20px;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
   background-color: #fff;
-  border-radius: 3px;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
 }
 
 .Content h1 {
@@ -25,7 +28,7 @@
 }
 
 .Details + .Details {
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--line);
 }
 
 .Details .Detail + .Detail {
@@ -34,7 +37,7 @@
 
 .Label {
   margin-bottom: 5px;
-  color: #777;
+  color: var(--ink-3);
 }
 
 /* Responsive Styles */
@@ -82,4 +85,39 @@
   .Label {
     font-size: 12px;
   }
+}
+
+
+/* --- Design-system refinements --- */
+
+.Content h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.PageHeader {
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.Details {
+  padding: 22px 0;
+}
+
+.Details .Detail + .Detail {
+  margin-top: 20px;
+}
+
+.Label {
+  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-4);
 }

@@ -1,29 +1,28 @@
 .LoginBtn {
-    padding: 10px;
-    border-top: 2px solid #0A0A5F;
-    background-color: #ebebeb;
+  padding: 18px 20px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-sm);
+  background-color: var(--surface);
 }
 
 .LoginBtn p {
-    margin: 0;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
 .LoginBtn span,
 .LoginBtn a {
-    color: #0A0A5F;
-    text-decoration: underline;
-    cursor: pointer;
+  color: var(--brand-600);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out);
 }
 
-/* Responsive Styles */
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
-
-@media (max-width: 480px) {
-  .LoginBtn {
-    padding: 8px;
-    font-size: 13px;
-  }
+.LoginBtn span:hover,
+.LoginBtn a:hover {
+  color: var(--brand-500);
 }

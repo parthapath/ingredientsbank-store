@@ -1,47 +1,66 @@
+/* Editorial / legal document page — shares the global .prose rhythm */
+
+.TermsAndConditions :global(.container) {
+  max-width: 900px;
+}
+
 .TermsAndConditions h2 {
-  font-size: 26px;
-  margin-bottom: 30px;
+  margin: 0 0 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-h1);
+  letter-spacing: -0.03em;
 }
 
 .TermsAndConditions h3 {
-  margin-top: 40px;
-  margin-bottom: 8px;
-  font-size: 18px;
-  color: #0A0A5F;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e8e8f0;
+  margin: 44px 0 12px;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.TermsAndConditions h3 + p,
+.TermsAndConditions h4 + p {
+  margin-top: 0;
 }
 
 .TermsAndConditions h4 {
-  font-size: 15px;
-  margin-top: 24px;
-  margin-bottom: 6px;
-  color: #222;
+  margin: 26px 0 8px;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
 .TermsAndConditions p {
   margin-bottom: 16px;
-  line-height: 28px;
-  color: #444;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.TermsAndConditions strong {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .TermsAndConditions ul {
-  margin-bottom: 16px;
+  margin: 0 0 20px;
   padding-left: 0;
 }
 
 .TermsAndConditions ul li {
-  line-height: 26px;
-  padding-left: 14px;
   position: relative;
-  color: #444;
+  padding-left: 22px;
+  line-height: 1.75;
+  color: var(--ink-2);
 }
 
 .TermsAndConditions ul li::before {
-  content: "–";
+  content: "";
   position: absolute;
-  left: 0;
-  color: #0A0A5F;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-400);
 }
 
 .TermsAndConditions ul li + li {
@@ -49,58 +68,22 @@
 }
 
 .TermsAndConditions a {
-  color: #0A0A5F;
+  color: var(--brand-600);
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .TermsAndConditions a:hover {
-  color: #1919ff;
+  color: var(--brand-500);
 }
-
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES
-   ============================================================ */
 
 @media (max-width: 768px) {
   .TermsAndConditions h2 {
-    font-size: 22px;
-    margin-bottom: 24px;
+    padding-bottom: 18px;
   }
 
   .TermsAndConditions h3 {
-    margin-top: 32px;
-    font-size: 16px;
-  }
-
-  .TermsAndConditions h4 {
-    margin-top: 20px;
-    font-size: 14px;
-  }
-
-  .TermsAndConditions p {
-    line-height: 26px;
+    margin-top: 34px;
   }
 }
-
-@media (max-width: 480px) {
-  .TermsAndConditions h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-  }
-
-  .TermsAndConditions h3 {
-    margin-top: 28px;
-    font-size: 15px;
-  }
-
-  .TermsAndConditions p {
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .TermsAndConditions ul li {
-    font-size: 14px;
-    line-height: 24px;
-  }
-}
-

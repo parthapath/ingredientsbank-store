@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "../../axios";
@@ -10,6 +10,11 @@ import styles from "./page.module.css";
 
 import FormikControl from "@/components/FormikControl/FormikControl";
 import Button from "@/components/Button/Button";
+import ErrorMessages from "@/components/ErrorMessages/ErrorMessages";
+
+const SEND_FAILED =
+  "We couldn't send your message just now. Please try again, or email us at support@ingredientsbank.com.";
+const CAPTCHA_REQUIRED = "Please tick the “I'm not a robot” box.";
 
 const ContactUs = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -17,6 +22,7 @@ const ContactUs = () => {
   const [success, setSuccess] = useState(false);
   const [formId, setFormId] = useState(1);
   const [captchaValue, setCaptchaValue] = useState(null);
+  const recaptchaRef = useRef(null);
 
   const initialValues = {
     name: "",
@@ -26,54 +32,95 @@ const ContactUs = () => {
     message: "",
   };
 
+  // Limits match the API's
   const validationSchema = Yup.object({
     name: Yup.string()
-      .required("Name is required")
       .trim()
-      .matches(/^[A-Za-z\s]+$/, "Only alphabets are allowed for this field"),
+      .required("Name is required")
+      .max(100, "Maximum 100 characters")
+      // Letters in any language, plus the punctuation real names use (O'Brien, Jean-Luc)
+      .matches(
+        /^[\p{L}\p{M}\s.'’-]+$/u,
+        "Use letters, spaces, hyphens and apostrophes only"
+      ),
     email: Yup.string()
+      .trim()
       .required("Email is required")
-      .matches(/^[a-zA-Z0-9.@_ ]+$/, "Invalid Email ID")
-      .test("regex", "Invalid Email ID", (val) => {
-        const regExpEmail = new RegExp(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i);
-        return regExpEmail.test(val);
-      }),
-    subject: Yup.string().required("Subject is required"),
-    message: Yup.string().required("Message is required"),
+      .max(254, "Maximum 254 characters")
+      .matches(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, "Enter a valid email address"),
+    phone: Yup.string().trim().max(30, "Maximum 30 characters"),
+    subject: Yup.string()
+      .trim()
+      .required("Subject is required")
+      .max(200, "Maximum 200 characters"),
+    message: Yup.string()
+      .trim()
+      .required("Message is required")
+      .max(5000, "Maximum 5,000 characters"),
   });
 
+  // A reCAPTCHA answer works once, so a failed attempt needs a fresh one
+  const resetCaptcha = () => {
+    recaptchaRef.current?.reset();
+    setCaptchaValue(null);
+  };
+
   const onSubmit = (values) => {
+    if (!captchaValue) {
+      setError({ message: CAPTCHA_REQUIRED });
+      return;
+    }
+
     const formValues = {
       ...values,
       captcha: captchaValue,
     };
     setIsLoading(true);
+    setError(null);
     axios
       .post(`/contact`, formValues)
       .then(() => {
         setSuccess(true);
-        setError(null);
         setFormId(formId + 1);
         window.scrollTo(0, 0);
       })
       .catch((error) => {
-        setError(error.response.data);
+        const response = error.response;
+        // 4xx explains what to fix; anything else means the message didn't go
+        if (response && response.status < 500 && response.data?.message) {
+          setError(response.data);
+        } else {
+          setError({ message: SEND_FAILED });
+        }
+        resetCaptcha();
       })
       .finally(() => {
         setIsLoading(false);
       });
   };
 
+  // Called with null when an answer expires
   const onCaptchaChange = (value) => {
     setCaptchaValue(value);
+    if (value) {
+      setError((current) =>
+        current?.message === CAPTCHA_REQUIRED ? null : current
+      );
+    }
   };
 
   return (
     <>
-      <title>Contact Us - Ingredients Bank</title>
+      <title>Contact us | Ingredients Bank</title>
       <div className={["page-wrapper", styles.ContactUs].join(" ")}>
         <div className="container">
-          <h1>Contact Us</h1>
+          <span className="eyebrow">Talk to us</span>
+          <h1>Contact us</h1>
+          <p>
+            Distribution centres in four regions and a technical team that
+            answers specification questions — tell us what you need and we will
+            come back with availability and a landed price.
+          </p>
           <div className={styles.Content}>
             <div className={styles.ContentLeft}>
               {/* <div className={styles.Contact}>
@@ -145,6 +192,9 @@ const ContactUs = () => {
             </div>
             <div className={styles.ContentRight}>
               <h2>Write to us</h2>
+              <p className="muted">
+                We reply to every enquiry within one business day.
+              </p>
               {success ? (
                 <div className={styles.Notes}>
                   <p>
@@ -212,6 +262,7 @@ const ContactUs = () => {
                         >
                           <div className={styles.Recaptcha}>
                             <ReCAPTCHA
+                              ref={recaptchaRef}
                               sitekey="6Lcrt_kpAAAAAL5xSRrh5hvAUwKUUTi6fdQhTFK9"
                               onChange={onCaptchaChange}
                             />
@@ -226,6 +277,7 @@ const ContactUs = () => {
                             Submit
                           </Button>
                         </div>
+                        {error ? <ErrorMessages error={error} /> : null}
                       </Form>
                     )}
                   </Formik>

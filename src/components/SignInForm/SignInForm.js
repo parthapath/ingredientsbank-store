@@ -24,6 +24,9 @@ const SignInForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [formId, setFormId] = useState(1);
+  // Set when the password was right but the email isn't verified yet
+  const [unverifiedEmail, setUnverifiedEmail] = useState(null);
+  const [resendState, setResendState] = useState("idle"); // idle | sending | sent
 
   const router = useRouter();
   const showSignInModal = useSelector((state) => state.signIn.showSignInModal);
@@ -46,6 +49,9 @@ const SignInForm = () => {
 
   const onSubmit = (values) => {
     setIsLoading(true);
+    setError(null);
+    setUnverifiedEmail(null);
+    setResendState("idle");
     axios
       .post("/users/login", values)
       .then((response) => {
@@ -65,10 +71,39 @@ const SignInForm = () => {
         window.location.reload();
       })
       .catch((error) => {
-        setError(error.response.data);
+        const data = error.response?.data;
+        if (data?.code === 2003) {
+          setUnverifiedEmail(values.email.trim());
+        } else if (data?.message) {
+          setError(data);
+        } else {
+          setError({
+            message: "We couldn't sign you in just now. Please try again.",
+          });
+        }
       })
       .finally(() => {
         setIsLoading(false);
+      });
+  };
+
+  const resendVerification = () => {
+    setResendState("sending");
+    setError(null);
+    axios
+      .post("/users/resend-verify-email", { email: unverifiedEmail })
+      .then(() => {
+        setResendState("sent");
+      })
+      .catch((error) => {
+        setResendState("idle");
+        const response = error.response;
+        setError({
+          message:
+            response && response.status < 500 && response.data?.message
+              ? response.data.message
+              : "We couldn't send a new link just now. Please try again.",
+        });
       });
   };
 
@@ -76,6 +111,9 @@ const SignInForm = () => {
     setFormId(formId + 1);
     setShowForgotPassword(false);
     setResetSuccess(false);
+    setError(null);
+    setUnverifiedEmail(null);
+    setResendState("idle");
     dispatch(openSignInModal(false));
   };
 
@@ -88,6 +126,7 @@ const SignInForm = () => {
     setFormId(formId + 1);
     setShowForgotPassword(val);
     setError(null);
+    setUnverifiedEmail(null);
   };
 
   const initialValuesReset = {
@@ -241,6 +280,31 @@ const SignInForm = () => {
                 </>
               )}
             </div>
+
+            {unverifiedEmail && !showForgotPassword ? (
+              <div className={styles.VerifyNotice}>
+                <p>
+                  <strong>Please verify your email address first.</strong> We
+                  sent a verification link to {unverifiedEmail} when you signed
+                  up.
+                </p>
+                {resendState === "sent" ? (
+                  <p className={styles.VerifySent}>
+                    New link sent. It works for 1 hour, so check your spam
+                    folder if you can&apos;t see it.
+                  </p>
+                ) : (
+                  <Button
+                    btnType="Default"
+                    type="button"
+                    isLoading={resendState === "sending"}
+                    clicked={resendVerification}
+                  >
+                    Send a new link
+                  </Button>
+                )}
+              </div>
+            ) : null}
           </div>
           <div className={styles.SignUp}>
             <h4>Don&#39;t have an account?</h4>

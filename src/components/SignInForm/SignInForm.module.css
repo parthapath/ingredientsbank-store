@@ -1,84 +1,129 @@
 .SignInForm .Content {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
 }
 
 .SignInForm .SignIn {
-  width: 60%;
-  padding-right: 45px;
+  width: 100%;
+  padding-right: 40px;
+  border-right: 1px solid var(--line);
 }
 
 .SignInForm .SignUp {
-  padding: 20px 0 10px 45px;
-  border-left: 1px solid #f1f1f1;
+  padding: 26px 24px;
+  border-radius: var(--r-md);
+  background: linear-gradient(155deg, var(--brand-900), var(--brand-700));
+  color: rgba(255, 255, 255, 0.75);
+  align-self: start;
 }
 
 .SignInForm .SignUp h4 {
-    margin: 0 0 15px;
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+  color: #fff;
+}
+
+.SignInForm .SignUp p {
+  margin: 0 0 20px;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.SignInForm .SignUp :global(.Primary) {
+  width: 100%;
+  background-color: #fff;
+  color: var(--brand-900);
+}
+
+.SignInForm .SignUp :global(.Primary):hover {
+  background-color: var(--brand-50);
+  color: var(--brand-900);
+}
+
+.SignInForm .FormActions {
+  align-items: center;
 }
 
 .SignInForm .ForgotPassword {
-    padding-left: 20px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    transition: all ease 0.3s;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out);
 }
 
 .SignInForm .ForgotPassword:hover {
-  color: #0A0A5F;
+  color: var(--brand-600);
 }
 
 .ResetSuccess {
-  padding: 10px;
+  padding: 6px 0;
 }
 
-/* Responsive Styles */
+.ResetSuccess p {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+  color: var(--accent-700);
+  font-weight: 550;
+}
+
+.ContinueBtn {
+  margin-top: 18px;
+}
+
+/* Shown when the password was right but the email isn't verified yet */
+.VerifyNotice {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--brand-100);
+  border-radius: var(--r-sm);
+  background: var(--brand-50);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.VerifyNotice p {
+  margin: 0 0 12px;
+}
+
+.VerifyNotice strong {
+  color: var(--ink);
+}
+
+.VerifyNotice .VerifySent {
+  margin: 0;
+  color: var(--accent-700);
+  font-weight: 600;
+}
 
 /* ============================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE
    ============================================================ */
 
 @media (max-width: 768px) {
   .SignInForm .Content {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .SignInForm .SignIn {
-    width: 100%;
     padding-right: 0;
-    padding-bottom: 25px;
-  }
-
-  .SignInForm .SignUp {
-    padding: 25px 0 10px;
-    border-left: none;
-    border-top: 1px solid #f1f1f1;
-  }
-
-  .SignInForm .ForgotPassword {
-    padding-top: 0;
+    padding-bottom: 4px;
+    border-right: none;
   }
 }
 
 @media (max-width: 480px) {
   .SignInForm .FormActions {
-    display: flex;
-    gap: 20px;
-  }
-
-  .SignInForm .SignIn {
-    padding-bottom: 20px;
+    gap: 16px;
   }
 
   .SignInForm .SignUp {
-    padding-top: 20px;
-  }
-
-  .SignInForm .SignUp h4 {
-    font-size: 15px;
-  }
-
-  .SignInForm .ForgotPassword {
-    font-size: 13px;
+    padding: 20px;
   }
 }

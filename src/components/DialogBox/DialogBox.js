@@ -11,10 +11,10 @@ const DialogBox = (props) => {
       <div className={styles.Body}>{props.message}</div>
       <div className={styles.Footer}>
         <Button btnType="Default" type="button" clicked={props.cancel}>
-          Cancel
+          {props.cancelLabel || "Cancel"}
         </Button>
         <Button btnType="Primary" type="button" clicked={props.confirm}>
-          Confirm
+          {props.confirmLabel || "Confirm"}
         </Button>
       </div>
     </Modal>
