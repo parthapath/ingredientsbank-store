@@ -1,4 +1,4 @@
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import StoreProvider from "@/redux/storeProvider";
 
@@ -9,16 +9,24 @@ import ProductEnquiryForm from "@/components/ProductEnquiryForm/ProductEnquiryFo
 
 import "../../public/assets/css/main.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+/*
+ * Fonts are bundled in ./fonts rather than fetched with next/font/google:
+ * Google's font API can answer build servers (AWS Amplify) in a form that
+ * Next 14.1 fails to read, which breaks the build. These are Google's own
+ * Latin files for both fonts (variable weight), under the SIL Open Font
+ * License, which allows bundling them.
+ */
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-inter",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
   variable: "--font-display-family",
 });
 
