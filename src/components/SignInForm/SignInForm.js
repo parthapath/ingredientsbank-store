@@ -309,11 +309,8 @@ const SignInForm = () => {
           <div className={styles.SignUp}>
             <h4>Don&#39;t have an account?</h4>
             <p>Register your account to see pricing and place orders</p>
-            <Button
-              btnType="Primary"
-              clicked={handleSignUpBtn}
-              /* style={{ width: "100px" }} */
-            >
+            {/* White on the navy panel, so it stands out */}
+            <Button btnType="Secondary" clicked={handleSignUpBtn}>
               Sign Up
             </Button>
           </div>

@@ -30,15 +30,9 @@
   line-height: 1.6;
 }
 
-.SignInForm .SignUp :global(.Primary) {
+/* The white (Secondary) button, across the navy panel */
+.SignInForm .SignUp button {
   width: 100%;
-  background-color: #fff;
-  color: var(--brand-900);
-}
-
-.SignInForm .SignUp :global(.Primary):hover {
-  background-color: var(--brand-50);
-  color: var(--brand-900);
 }
 
 .SignInForm .FormActions {
