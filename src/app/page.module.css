@@ -12,9 +12,9 @@
   background: var(--brand-950);
   background-image: linear-gradient(
     160deg,
-    #05052e 0%,
-    #0a0a5f 46%,
-    #131a86 100%
+    var(--brand-950) 0%,
+    var(--brand-900) 46%,
+    var(--brand-700) 100%
   );
   color: #fff;
   isolation: isolate;
@@ -30,8 +30,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(22, 76, 233, 0.55) 0%,
-    rgba(18, 161, 119, 0.16) 42%,
+    rgba(77, 124, 255, 0.5) 0%,
+    rgba(138, 168, 255, 0.14) 42%,
     transparent 68%
   );
   filter: blur(20px);
@@ -63,7 +63,7 @@
 .HeroEyebrow svg {
   width: 14px;
   height: 14px;
-  color: var(--accent-500);
+  color: var(--brand-200);
 }
 
 .HeroCopy h1 {
@@ -86,8 +86,8 @@
   background: linear-gradient(
     100deg,
     #ffffff 8%,
-    #b9c8ff 48%,
-    var(--accent-500) 105%
+    var(--brand-200) 50%,
+    var(--brand-300) 105%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -191,8 +191,8 @@
   padding: 5px 12px;
   margin-bottom: 16px;
   border-radius: var(--r-full);
-  background: var(--accent-500);
-  color: #032a1e;
+  background: #fff;
+  color: var(--brand-900);
   font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -201,6 +201,7 @@
 .DossierBadge svg {
   width: 14px;
   height: 14px;
+  color: var(--brand-500);
 }
 
 .DossierHead h2 {
@@ -229,8 +230,8 @@
   height: 18px;
   padding: 3px;
   border-radius: 50%;
-  background: rgba(18, 161, 119, 0.22);
-  color: var(--accent-500);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
 }
 
 .DossierFoot {
@@ -251,7 +252,9 @@
   color: #fff;
 }
 
-.DossierFoot span {
+/* The label. Direct child only: the number's counter is a span as well,
+   and must not pick up this size and colour */
+.DossierFoot > div > span {
   display: block;
   margin-top: 4px;
   font-size: var(--fs-xs);
@@ -351,19 +354,22 @@
   box-shadow: var(--sh-md);
 }
 
+/* The number: large, in the brand's main royal blue */
 .Stat strong {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.375rem);
+  font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--brand-900);
 }
 
-.Stat span {
+/* The label. Direct child only: the number's counter is a span as well,
+   and must not pick up this size and colour */
+.Stat > span {
   display: block;
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: var(--fs-sm);
   color: var(--ink-3);
 }
@@ -443,7 +449,7 @@
     ),
     radial-gradient(
       700px 380px at 100% 100%,
-      rgba(18, 161, 119, 0.18),
+      rgba(77, 124, 255, 0.22),
       transparent 62%
     );
   color: rgba(255, 255, 255, 0.7);
@@ -452,6 +458,11 @@
 .Quality h2,
 .Quality h3 {
   color: #fff;
+}
+
+/* The section label: a light tint, as blue text would vanish on the blue */
+.Quality :global(.eyebrow) {
+  color: var(--brand-200);
 }
 
 .QualityHead p {
@@ -493,7 +504,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--accent-500);
+  color: var(--brand-200);
 }
 
 .ProcessStep h3 {
@@ -579,7 +590,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(18, 161, 119, 0.4),
+    rgba(138, 168, 255, 0.35),
     transparent 66%
   );
   pointer-events: none;

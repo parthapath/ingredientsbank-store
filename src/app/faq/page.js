@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import styles from "./page.module.css";
 
 const Faq = () => {
@@ -22,9 +24,9 @@ const Faq = () => {
         <p>
           <strong>Q: How can I contact Ingredients Bank?</strong> A: You can
           contact us via email at{" "}
-          <a rel="noreferrer">support@ingredientsbank.com</a> or by phone at
-          [Your Customer Service Phone Number]. Our customer service team is
-          available [Your Customer Service Hours].
+          <a href="mailto:support@ingredientsbank.com">support@ingredientsbank.com</a> or by phone at{" "}
+          <a href="tel:+971553599144">+971 55 359 9144</a> (UAE) or{" "}
+          <a href="tel:+18623675128">+1 862 367 5128</a> (USA).
         </p>
         <h3>Ordering and Payment</h3>
         <p>
@@ -40,8 +42,8 @@ const Faq = () => {
         </p>
         <p>
           <strong>Q: Can I change or cancel my order?</strong> A: If you need to
-          change or cancel your order, please contact us immediately at
-          <a rel="noreferrer">support@ingredientsbank.com</a>. We will do our
+          change or cancel your order, please contact us immediately at{" "}
+          <a href="mailto:support@ingredientsbank.com">support@ingredientsbank.com</a>. We will do our
           best to accommodate your request, but please note that we cannot make
           changes once the order has been processed and shipped.
         </p>
@@ -50,8 +52,8 @@ const Faq = () => {
           <strong>Q: What are your shipping options and costs?</strong> A: We
           offer standard, expedited, and international shipping options.
           Shipping costs are calculated at checkout based on the weight and
-          destination of your order. For more details, please visit our 
-          <a rel="noreferrer">Shipping &amp; Returns</a> page.
+          destination of your order. For more details, please visit our{" "}
+          <Link href="/shipping-and-returns">Shipping &amp; Returns</Link> page.
         </p>
         <p>
           <strong>Q: How long does shipping take?</strong> A: Standard shipping
@@ -70,13 +72,13 @@ const Faq = () => {
           <strong>Q: What is your return policy?</strong> A: We accept returns
           within 30 days of receipt for a refund or exchange. Items must be
           unused, in their original packaging, and in the same condition as when
-          you received them. For more information, please visit our
-          <a rel="noreferrer">Shipping &amp; Returns</a> page.
+          you received them. For more information, please visit our{" "}
+          <Link href="/shipping-and-returns">Shipping &amp; Returns</Link> page.
         </p>
         <p>
           <strong>Q: How do I return an item?</strong> A: To return an item,
-          contact our customer service at
-          <a rel="noreferrer">support@ingredientsbank.com</a> to request a
+          contact our customer service at{" "}
+          <a href="mailto:support@ingredientsbank.com">support@ingredientsbank.com</a> to request a
           return authorization. Include the original receipt or proof of
           purchase with your return package and send it to the address provided
           by our customer service team.
@@ -100,14 +102,14 @@ const Faq = () => {
           </strong>{" "}
           A: Each product page includes a detailed description, ingredients
           list, and usage information. If you have additional questions, please
-          contact us at
-          <a rel="noreferrer">support@ingredientsbank.com</a>.
+          contact us at{" "}
+          <a href="mailto:support@ingredientsbank.com">support@ingredientsbank.com</a>.
         </p>
         <p>
           <strong>Q: Do you offer bulk or wholesale purchasing options?</strong>{" "}
           A: Yes, we offer bulk and wholesale purchasing options for certain
-          products. Please contact our sales team at
-          <a rel="noreferrer">sales@ingredientsbank.com</a> for more information
+          products. Please contact our sales team at{" "}
+          <a href="mailto:sales@ingredientsbank.com">sales@ingredientsbank.com</a> for more information
           and pricing.
         </p>
         <h3>Account and Website</h3>
@@ -135,21 +137,21 @@ const Faq = () => {
           implement various security measures to protect your personal
           information, including encryption, secure servers, and regular
           security assessments. For more details, please visit our{" "}
-          <a rel="noreferrer">Privacy Policy</a> page.
+          <Link href="/privacy-policy">Privacy Policy</Link> page.
         </p>
         <p>
           <strong>Q: Will my information be shared with third parties?</strong>{" "}
           A: We do not sell or rent your personal information to third parties.
           However, we may share your data with service providers who assist us
           in operating our website and conducting our business. For more
-          information, please visit our
-          <a rel="noreferrer">Privacy Policy</a> page.
+          information, please visit our{" "}
+          <Link href="/privacy-policy">Privacy Policy</Link> page.
         </p>
         <hr />
         <p>
           If you have any further questions, please do not hesitate to contact
-          us at
-          <a rel="noreferrer">support@ingredientsbank.com</a>. Thank you for
+          us at{" "}
+          <a href="mailto:support@ingredientsbank.com">support@ingredientsbank.com</a>. Thank you for
           choosing Ingredients Bank!
         </p>
       </div>

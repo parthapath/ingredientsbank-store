@@ -46,12 +46,11 @@ const dropdownMotion = {
 };
 
 const Header = () => {
-  const [openMenu, setOpenMenu] = useState(null); // "ingredients" | "applications" | "help" | "account"
+  const [openMenu, setOpenMenu] = useState(null); // "ingredients" | "help" | "account"
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [name, setName] = useState("");
   const [categories, setCategories] = useState([]);
-  const [applications, setApplications] = useState([]);
 
   const dispatch = useDispatch();
   const isAuthenticated = useAuth();
@@ -104,11 +103,9 @@ const Header = () => {
     let cancelled = false;
     Promise.all([
       axios.get("/categories").catch(() => null),
-      axios.get("/applications").catch(() => null),
-    ]).then(([cat, app]) => {
+    ]).then(([cat]) => {
       if (cancelled) return;
       if (cat?.data) setCategories(cat.data);
-      if (app?.data) setApplications(app.data);
     });
     return () => {
       cancelled = true;
@@ -254,6 +251,10 @@ const Header = () => {
               />
             </Link>
 
+            <div className={styles.SearchSlot}>
+              <SearchBox />
+            </div>
+
             <nav className={styles.Nav} ref={navRef} aria-label="Primary">
               <div className={styles.NavItem}>
                 <button
@@ -322,53 +323,6 @@ const Header = () => {
                 </AnimatePresence>
               </div>
 
-              <div className={styles.NavItem}>
-                <button
-                  type="button"
-                  className={[
-                    styles.NavLink,
-                    openMenu === "applications" ? styles.NavLinkOpen : "",
-                  ].join(" ")}
-                  onClick={() => toggle("applications")}
-                  aria-expanded={openMenu === "applications"}
-                >
-                  Applications <FiChevronDown />
-                </button>
-
-                <AnimatePresence>
-                  {openMenu === "applications" && (
-                    <motion.div
-                      className={[styles.Dropdown, styles.DropdownWide].join(
-                        " "
-                      )}
-                      {...dropdownMotion}
-                    >
-                      <ul className={styles.DropdownGrid}>
-                        {applications.map((a) => (
-                          <li key={a.id}>
-                            <Link
-                              href={`/products?applications=${encodeURIComponent(
-                                a.name
-                              )}`}
-                              onClick={closeAll}
-                            >
-                              {a.name}
-                            </Link>
-                          </li>
-                        ))}
-                        {!applications.length && (
-                          <li>
-                            <Link href="/products" onClick={closeAll}>
-                              All products
-                            </Link>
-                          </li>
-                        )}
-                      </ul>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
               <Link href="/#quality" className={styles.NavLink}>
                 Quality
               </Link>
@@ -409,10 +363,6 @@ const Header = () => {
             </nav>
 
             <div className={styles.Actions}>
-              <div className={styles.SearchSlot}>
-                <SearchBox />
-              </div>
-
               {/* Compact account entry point — mobile only, where the
                   utility bar (and its auth block) is hidden */}
               <button

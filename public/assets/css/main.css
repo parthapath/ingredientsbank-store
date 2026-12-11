@@ -6,12 +6,15 @@
    ============================================================ */
 
 :root {
-  /* Brand — anchored on the logo navy (#0A0A5F) and accent blue (#164CE9) */
-  --brand-950: #05052e;
-  --brand-900: #0a0a5f;
-  --brand-800: #131372;
-  --brand-700: #1c239b;
-  --brand-600: #2138c9;
+  /* Brand — the main colour is the royal blue of the footer (#0F3FB1, 900),
+     with its darker end (#0B349D, 950) for large bands such as the top bar
+     and hero. 600–800 step between it and the accent blue (#164CE9, 500).
+     The logo files (public/assets/imgs/logo*.svg) use the same #0F3FB1. */
+  --brand-950: #0b349d;
+  --brand-900: #0f3fb1;
+  --brand-800: #1143c0;
+  --brand-700: #1246ca;
+  --brand-600: #134bda;
   --brand-500: #164ce9;
   --brand-400: #4d7cff;
   --brand-300: #8aa8ff;
@@ -87,9 +90,9 @@
   --sh-sm: 0 1px 3px rgba(11, 18, 32, 0.06), 0 1px 2px rgba(11, 18, 32, 0.04);
   --sh-md: 0 6px 16px -4px rgba(11, 18, 32, 0.1),
     0 2px 6px -2px rgba(11, 18, 32, 0.05);
-  --sh-lg: 0 18px 40px -12px rgba(10, 10, 95, 0.18),
+  --sh-lg: 0 18px 40px -12px rgba(11, 52, 157, 0.18),
     0 6px 14px -6px rgba(11, 18, 32, 0.08);
-  --sh-xl: 0 32px 64px -20px rgba(10, 10, 95, 0.28),
+  --sh-xl: 0 32px 64px -20px rgba(11, 52, 157, 0.28),
     0 12px 24px -12px rgba(11, 18, 32, 0.12);
   --ring: 0 0 0 3px rgba(22, 76, 233, 0.22);
 
@@ -324,14 +327,6 @@ hr {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand-600);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
 }
 
 .section-head {

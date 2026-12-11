@@ -2,6 +2,20 @@
    PRODUCT DETAILS — approved design: mockups/product-details.html
    ============================================================ */
 
+/* ---------------- Layout: product + categories menu ---------------- */
+
+/* Below 1280px (see Responsive) the product takes the full width and the
+   categories panel follows it */
+.Layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 22px;
+}
+
+.Main {
+  min-width: 0;
+}
+
 /* ---------------- Breadcrumb + title ---------------- */
 
 .Crumbs {
@@ -50,21 +64,41 @@
 /* ---------------- Cards ---------------- */
 
 .Card {
+  /* Each card's top and side padding, shared with its title band */
+  --card-pt: 20px;
+  --card-px: 24px;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
   box-shadow: var(--sh-xs);
 }
 
+/* Section header: a tinted band across the full width of the card,
+   with a short brand-blue accent bar on the left */
 .CardTitle {
-  margin: 0 0 4px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  margin: calc(-1 * var(--card-pt)) calc(-1 * var(--card-px)) 6px;
+  padding: 14px var(--card-px) 13px;
+  border-bottom: 1px solid var(--brand-200);
+  border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+  background: linear-gradient(90deg, var(--brand-100), var(--brand-50));
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-700);
+  color: var(--brand-800);
+}
+
+.CardTitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 18px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand-500);
+  transform: translateY(-50%);
 }
 
 /* ---------------- Top grid: image + specification ---------------- */
@@ -81,12 +115,11 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  container-type: inline-size; /* lets the assurance bar adapt to the card's own width */
 }
 
 /* Catalogue photos are square cut-outs on pure white, so the panel is pure
-   white too and the photo is contained, never cropped. When the card grows
-   to match the spec column, the extra height reads as clean white space. */
+   white too and the photo is contained, never cropped. The panel fills the
+   whole card, growing with the spec column. */
 .Media {
   position: relative;
   flex: 1;
@@ -117,55 +150,6 @@
   height: 32px;
 }
 
-.Assurances {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.Assurances li {
-  flex: 1 1 auto; /* size to the label, so the longest one gets the room it needs */
-  min-width: 0;
-  padding: 15px 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-align: center;
-  color: var(--ink);
-}
-
-.Assurances li + li {
-  border-left: 1px solid var(--line);
-}
-
-.Assurances svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  color: var(--brand-500);
-}
-
-/* Too narrow for icon + label on one line: stack them rather than
-   breaking a label like "Consistent Quality" across two lines */
-@container (max-width: 440px) {
-  .Assurances li {
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 6px;
-    padding: 12px 6px;
-    font-size: 12px;
-    white-space: normal;
-  }
-}
-
 .SpecCol {
   display: flex;
   flex-direction: column;
@@ -173,7 +157,8 @@
 }
 
 .SpecCard {
-  padding: 20px 22px 6px;
+  --card-px: 22px;
+  padding: var(--card-pt) var(--card-px) 6px;
 }
 
 .SpecTable {
@@ -189,6 +174,10 @@
   background: none;
   vertical-align: top;
   text-align: left;
+  /* The site-wide table style stops cells wrapping on small screens (for
+     side-scrolling data tables); spec values must wrap inside the card */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .SpecTable tr:first-child th,
@@ -349,8 +338,9 @@ a.Chip:hover {
 
 /* Signed in: prices and Buy Now */
 .BuyCard {
+  --card-px: 22px;
   margin-top: 16px;
-  padding: 20px 22px 22px;
+  padding: var(--card-pt) var(--card-px) 22px;
 }
 
 .BuyCard > h2 {
@@ -363,8 +353,8 @@ a.Chip:hover {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin: 14px 0 0;
-  padding: 13px 16px;
+  margin: 22px 0 0; /* same gap as between the top and bottom grids */
+  padding: 13px 18px;
   border: 1px solid #fbe3a8;
   border-radius: var(--r-sm);
   background: #fffaeb;
@@ -400,7 +390,7 @@ a.Chip:hover {
 
 .InfoCard,
 .DossierCard {
-  padding: 20px 24px 24px;
+  padding: var(--card-pt) var(--card-px) 24px;
 }
 
 .Prose {
@@ -560,19 +550,6 @@ a.Chip:hover {
   font-size: 15px;
 }
 
-.CertsCard {
-  padding: 20px 24px;
-}
-
-.DocList.CertList {
-  margin: 10px 0 6px;
-}
-
-/* Green: verified certificates, vs. blue for documents */
-.CertList svg {
-  color: var(--accent-600);
-}
-
 .Note {
   display: flex;
   align-items: center;
@@ -624,6 +601,36 @@ a.Chip:hover {
 
 /* ---------------- Responsive ---------------- */
 
+/* 1280px and up: the categories panel on the left, as on the listing page */
+@media (min-width: 1280px) {
+  .WithMenu {
+    grid-template-columns: 246px minmax(0, 1fr);
+    column-gap: 22px; /* the same gap as between the cards */
+    align-items: start;
+  }
+
+  .WithMenu .Main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .WithMenu .Sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Narrower beside the panel: the specification gets more of the row */
+  .WithMenu .TopGrid {
+    grid-template-columns: minmax(0, 0.66fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1359px) {
+  .WithMenu .SpecTable th {
+    width: 214px;
+  }
+}
+
 @media (max-width: 1199px) {
   .SpecTable th {
     width: 214px;
@@ -644,7 +651,9 @@ a.Chip:hover {
 
 @media (max-width: 600px) {
   .SpecCard {
-    padding: 18px 18px 4px;
+    --card-pt: 18px;
+    --card-px: 18px;
+    padding-bottom: 4px;
   }
 
   /* Label above value, so long values get the full width */
@@ -674,6 +683,12 @@ a.Chip:hover {
   .InfoCard,
   .DossierCard,
   .BuyCard {
-    padding: 18px;
+    --card-pt: 18px;
+    --card-px: 18px;
+    padding-bottom: 18px;
+  }
+
+  .CardTitle {
+    font-size: 13.5px;
   }
 }

@@ -1,129 +1,203 @@
 .Footer {
+  --rule: rgba(255, 255, 255, 0.14);
+  --text: rgba(255, 255, 255, 0.86);
+  --muted: rgba(255, 255, 255, 0.68);
   position: relative;
-  color: rgba(255, 255, 255, 0.68);
-  background: var(--brand-950);
-  background-image: radial-gradient(
-      900px 420px at 12% -10%,
-      rgba(22, 76, 233, 0.32),
+  color: var(--text);
+  /* Royal blue with a soft light falling from the top left */
+  background: radial-gradient(
+      1100px 420px at 0% 0%,
+      rgba(255, 255, 255, 0.09),
       transparent 60%
     ),
-    radial-gradient(
-      700px 360px at 92% 0%,
-      rgba(18, 161, 119, 0.16),
-      transparent 62%
-    );
-  font-size: var(--fs-sm);
+    linear-gradient(180deg, var(--brand-900) 0%, var(--brand-950) 100%);
+  font-size: 0.875rem;
 }
 
-.Top {
-  padding: clamp(48px, 5vw, 76px) 0 clamp(36px, 4vw, 56px);
+/* ---------------- Main block ---------------- */
+
+.Main {
+  padding: clamp(48px, 5vw, 72px) 0 clamp(44px, 4.5vw, 64px);
+}
+
+/* Wider than the page's 1360px container, so the six columns get room on
+   large screens; it stops growing at 1920px. On laptops and smaller it
+   matches the container's side gutters. */
+.Wrap {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding-left: max(var(--gutter), 2.5vw);
+  padding-right: max(var(--gutter), 2.5vw);
 }
 
 .Grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.78fr)) minmax(
-      0,
-      1fr
-    ) minmax(0, 1.45fr);
-  gap: clamp(20px, 2.4vw, 40px);
+  /* Every column is at least as wide as its content; extra width is
+     shared out across all six, so the dividers stay evenly spaced */
+  grid-template-columns:
+    minmax(200px, 1.4fr)
+    minmax(max-content, 1fr)
+    minmax(max-content, 1fr)
+    minmax(max-content, 1.2fr)
+    minmax(max-content, 1fr)
+    minmax(220px, 1.4fr);
+}
+
+.Grid > * {
+  min-width: 0;
+  padding: 0 clamp(16px, 1.6vw, 32px);
+}
+
+.Grid > * + * {
+  border-left: 1px solid var(--rule);
+}
+
+.Grid > :first-child {
+  padding-left: 0;
+}
+
+.Grid > :last-child {
+  padding-right: 0;
 }
 
 .Footer h4 {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 0.8125rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: #fff;
 }
 
 .Footer a {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  text-decoration: none;
   transition: color var(--t-fast) var(--ease-out);
 }
 
 .Footer a:hover {
   color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-underline-offset: 4px;
 }
 
-/* Brand column */
+/* Brand */
 
 .Logo {
   display: inline-flex;
   margin-bottom: 20px;
 }
 
+.Footer .Logo:hover {
+  text-decoration: none;
+}
+
 .Logo img {
   width: auto;
-  height: 44px;
+  height: 46px;
 }
 
-.About p {
-  max-width: 38ch;
-  margin: 0 0 24px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.6);
+.Brand p {
+  max-width: 36ch;
+  margin: 0;
+  line-height: 1.75;
+  color: var(--muted);
+  text-wrap: pretty; /* no single word left on the last line */
 }
+
+/* Link lists */
+
+.Links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Links li {
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.Links li + li {
+  margin-top: 12px;
+}
+
+/* Contact: a quiet label with an icon, the value stands out */
+
+.Contact {
+  margin: 0;
+}
+
+.Contact > div + div {
+  margin-top: 16px;
+}
+
+.Contact dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.Contact dt svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--brand-200);
+}
+
+.Contact dd {
+  margin: 0;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* Certifications: white tiles, which suit the wide wordmarks (FSSC, FDA)
+   as well as the round seals */
 
 .Certificates {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, 88px);
   gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .Certificates li {
-  height: 44px;
-  padding: 6px 10px;
+  height: 52px;
+  padding: 6px 8px;
   display: grid;
   place-items: center;
-  border-radius: var(--r-sm);
+  border-radius: 10px;
   background: #fff;
-  opacity: 0.86;
-  transition: opacity var(--t-base) var(--ease-out),
-    transform var(--t-base) var(--ease-out);
+  box-shadow: 0 1px 2px rgba(3, 20, 80, 0.25);
+  transition: transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
 }
 
 .Certificates li:hover {
-  opacity: 1;
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(3, 20, 80, 0.3);
 }
 
 .Certificates img {
   width: auto;
-  max-height: 30px;
+  height: auto;
+  max-width: 100%;
+  max-height: 38px;
   object-fit: contain;
 }
 
-/* Link columns */
-
-.Menu ul li + li,
-.Contact ul li + li {
-  margin-top: 12px;
-}
-
-.Menu ul li a {
-  font-size: var(--fs-body);
-}
-
-.Contact ul li a,
-.Regions {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: var(--fs-body);
-}
-
-.Contact svg,
-.Regions svg {
-  flex: none;
-  width: 15px;
-  height: 15px;
-  opacity: 0.5;
-}
-
-.Regions {
-  color: rgba(255, 255, 255, 0.55);
+.Certificates .Wide img {
+  max-height: 30px;
 }
 
 /* Newsletter */
@@ -131,130 +205,135 @@
 .NewsLetter p {
   margin: 0 0 16px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
-/* Legal bar */
+/* ---------------- Legal bar ---------------- */
 
-.Terms {
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+.Legal {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  background: rgba(3, 20, 80, 0.25);
 }
 
-.TermsInner {
+.LegalInner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-6);
+  gap: 12px 24px;
   flex-wrap: wrap;
 }
 
-.Terms ul {
+.LegalInner p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.LegalRight {
   display: flex;
   align-items: center;
-  gap: 22px;
   flex-wrap: wrap;
+  gap: 12px 24px;
 }
 
-.Terms ul li {
-  position: relative;
-  font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.5);
+/* Keep each legal link and the Go to top button on one line */
+.LegalRight li,
+.LegalRight > :last-child {
+  white-space: nowrap;
 }
 
-.Terms ul li + li::before {
-  content: "";
-  position: absolute;
-  left: -12px;
-  top: 50%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-50%);
-}
-
-.Terms ul li a {
-  font-size: var(--fs-xs);
-}
-
-.TermsRight {
+.LegalRight ul {
   display: flex;
   align-items: center;
-  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.Trademark {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.45);
+.LegalRight li {
+  font-size: 0.8125rem;
 }
 
-.Trademark svg {
-  width: 13px;
-  height: 13px;
+.LegalRight li + li {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--rule);
 }
 
 /* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
 
-@media (max-width: 1200px) {
+/* Two rows of three: brand | About | Help, then Contact | Certifications |
+   Newsletter. Vertical rules only between columns in the same row. */
+@media (max-width: 1359px) {
   .Grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 40px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 44px;
   }
 
-  .NewsLetter {
-    grid-column: span 2;
+  .Grid > :nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .Grid > :nth-child(3n) {
+    padding-right: 0;
   }
 }
 
+/* Two columns, no vertical rules: brand and newsletter run full width */
 @media (max-width: 860px) {
   .Grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
   }
 
-  .About,
+  .Grid > * {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .Brand,
   .NewsLetter {
-    grid-column: span 2;
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 560px) {
-  .Grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .About,
-  .NewsLetter {
-    grid-column: span 1;
+  .Main {
+    padding: 40px 0 36px;
   }
 
   .Footer h4 {
     margin-bottom: 14px;
   }
 
-  .TermsInner {
+  /* About and Help stay side by side; the rest get the full width */
+  .Grid > :nth-child(4),
+  .Grid > :nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .Certificates {
+    grid-template-columns: repeat(3, 88px);
+  }
+
+  .LegalInner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
   }
 
-  .Terms ul {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .Terms ul li + li::before {
-    display: none;
-  }
-
-  .TermsRight {
+  .LegalRight {
     width: 100%;
     justify-content: space-between;
+    gap: 12px 16px;
+  }
+
+  .LegalRight li + li {
+    margin-left: 12px;
+    padding-left: 12px;
   }
 }

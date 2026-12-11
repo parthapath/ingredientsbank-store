@@ -1,10 +1,9 @@
+/* Sits on the blue footer: a white email field with an outlined
+   Subscribe button underneath */
+
 .NewsLetterForm {
   width: 100%;
   max-width: 380px;
-}
-
-.NewsLetterForm form {
-  position: relative;
 }
 
 .NewsLetterForm .FormBody {
@@ -22,51 +21,52 @@
 }
 
 .NewsLetterForm .FormBody input {
-  height: 48px;
-  padding: 0 112px 0 16px;
-  border-radius: var(--r-full);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  transition: border-color var(--t-fast) var(--ease-out),
-    background-color var(--t-fast) var(--ease-out),
-    box-shadow var(--t-fast) var(--ease-out);
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #fff;
+  background-color: #fff;
+  color: var(--ink);
+  transition: box-shadow var(--t-fast) var(--ease-out);
 }
 
 .NewsLetterForm .FormBody input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.NewsLetterForm .FormBody input:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--ink-4);
 }
 
 .NewsLetterForm .FormBody input:focus {
   outline: none;
-  background-color: rgba(255, 255, 255, 0.13);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* Validation message under the field, readable on blue */
+.NewsLetterForm .FormBody > div > div:last-child {
+  color: #ffd6d6;
 }
 
 .NewsLetterForm .FormActions {
-  margin: 0;
-  position: absolute;
-  top: 5px;
-  right: 5px;
+  margin: 12px 0 0;
 }
 
 .NewsLetterForm .FormActions button {
-  height: 38px;
-  padding: 0 15px;
-  font-size: var(--fs-xs);
+  height: 42px;
+  padding: 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  background-color: transparent;
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
-/* Validation message sits under the pill */
-.NewsLetterForm .FormBody > div > div:last-child {
-  padding-left: 16px;
+.NewsLetterForm .FormActions button:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: none;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 860px) {
   .NewsLetterForm {
     max-width: 100%;
   }

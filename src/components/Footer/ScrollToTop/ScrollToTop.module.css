@@ -22,6 +22,11 @@
   color: #fff;
 }
 
+.ScrollToTop:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .ScrollToTop svg {
   width: 15px;
   height: 15px;
@@ -30,4 +35,23 @@
 
 .ScrollToTop:hover svg {
   transform: translateY(-2px);
+}
+
+/* Phones: a round arrow button; the label stays for screen readers */
+@media (max-width: 560px) {
+  .ScrollToTop {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .Label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

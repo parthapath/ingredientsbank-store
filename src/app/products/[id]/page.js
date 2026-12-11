@@ -64,14 +64,38 @@ const fetchProductDetails = async (id, region) => {
   return response.json();
 };
 
+// For the categories menu. The page still works without it, so a failure
+// just leaves the menu out.
+const fetchCategories = async () => {
+  try {
+    const response = await customFetch("/categories");
+    if (!response.ok) {
+      return [];
+    }
+    const categories = await response.json();
+    return Array.isArray(categories) ? categories : [];
+  } catch (error) {
+    return [];
+  }
+};
+
 const ProductDetails = async ({ params, searchParams }) => {
   const isAuthenticated = checkAuth();
-  const product = await fetchProductDetails(params.id, searchParams.region);
+  const [product, categories] = await Promise.all([
+    fetchProductDetails(params.id, searchParams.region),
+    fetchCategories(),
+  ]);
   if (!product.name) {
     return notFound();
   }
 
-  return <ProductView product={product} isAuthenticated={isAuthenticated} />;
+  return (
+    <ProductView
+      product={product}
+      categories={categories}
+      isAuthenticated={isAuthenticated}
+    />
+  );
 };
 
 export default ProductDetails;

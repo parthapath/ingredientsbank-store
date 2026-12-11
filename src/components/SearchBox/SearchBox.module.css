@@ -3,8 +3,9 @@
   z-index: 6;
 }
 
+/* Fills its slot in the header (the slot sets the width) */
 .SearchForm {
-  width: clamp(178px, 17vw, 276px);
+  width: 100%;
   display: flex;
 }
 
@@ -15,8 +16,8 @@
 
 .SearchInput input {
   width: 100%;
-  height: 42px;
-  padding: 0 44px 0 16px;
+  height: 46px;
+  padding: 0 48px 0 18px;
   border: 1px solid var(--line);
   border-radius: var(--r-full);
   background-color: var(--surface-2);
@@ -48,8 +49,8 @@
   border-radius: 50%;
   background-color: transparent;
   position: absolute;
-  top: 5px;
-  right: 6px;
+  top: 7px;
+  right: 7px;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,0 +1,95 @@
+/* The categories panel, in the brand's main royal blue like the footer */
+
+.CategoryMenu {
+  container-type: inline-size; /* lets the list go into columns when wide */
+  padding: 18px 12px 10px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-950) 100%);
+  color: #fff;
+}
+
+.Title {
+  margin: 0;
+  padding-bottom: 14px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.List {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A thin rule above every item, the first one under the heading */
+.List li {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.List a,
+.List button {
+  width: 100%;
+  padding: 11px 12px;
+  display: block;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.List a:hover,
+.List button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.List a:focus-visible,
+.List button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Selected: a white row; the rules either side of it step back */
+.List .Active,
+.List .Active:hover {
+  background: #fff;
+  color: var(--brand-800);
+  font-weight: 650;
+}
+
+.List li:has(> .Active),
+.List li:has(> .Active) + li {
+  border-top-color: transparent;
+}
+
+/* Two selected in a row (a product in both): keep them apart */
+.List li:has(> .Active) + li:has(> .Active) {
+  padding-top: 4px;
+}
+
+/* Wide, e.g. full width below the product on smaller screens: columns */
+@container (min-width: 520px) {
+  .List {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    column-gap: 20px;
+  }
+
+  /* In columns the next item sits beside the selected one: keep its rule */
+  .List li:has(> .Active) + li {
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+}

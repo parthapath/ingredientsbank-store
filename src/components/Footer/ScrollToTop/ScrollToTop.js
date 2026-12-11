@@ -13,10 +13,10 @@ const ScrollToTop = () => {
   };
 
   return (
-    <div className={styles.ScrollToTop} onClick={scrollToTop}>
-      <IoIosArrowUp />
-      Go to top
-    </div>
+    <button type="button" className={styles.ScrollToTop} onClick={scrollToTop}>
+      <IoIosArrowUp aria-hidden="true" />
+      <span className={styles.Label}>Go to top</span>
+    </button>
   );
 };
 

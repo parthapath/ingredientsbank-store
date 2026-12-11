@@ -33,7 +33,7 @@ const jakarta = localFont({
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a5f",
+  themeColor: "#0f3fb1", // the brand's main colour (--brand-900)
 };
 
 export const metadata = {

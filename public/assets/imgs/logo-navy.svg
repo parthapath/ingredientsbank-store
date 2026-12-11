@@ -5,8 +5,8 @@
 	.st0{fill:#164CE9;}
 	.st1{fill:none;}
 	.st2{fill:#FFFFFF;}
-	.st3{fill:#0a0a5f;}
-	.st4{fill:#0a0a5f;}
+	.st3{fill:#0f3fb1;}
+	.st4{fill:#0f3fb1;}
 	/* Subtitle weight. The glyphs are outlines, not live text, so weight is
 	   added with a stroke in the same colour as .st2 — keep the two in sync.
 	   Raise stroke-width for bolder, lower it for lighter. */

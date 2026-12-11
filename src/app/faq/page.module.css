@@ -78,6 +78,11 @@
   color: var(--brand-500);
 }
 
+/* Keep a phone number on one line */
+.Faq a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   .Faq h2 {
     padding-bottom: 18px;

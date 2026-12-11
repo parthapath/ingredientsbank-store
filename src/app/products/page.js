@@ -12,9 +12,15 @@ import { useAuth } from "@/hooks/useAuth";
 import styles from "./page.module.css";
 
 import ProductsList from "@/components/ProductsList/ProductsList";
+import CategoryMenu from "@/components/CategoryMenu/CategoryMenu";
 import Checkbox from "@/components/FormElements/Checkbox/Checkbox";
 
 const ReactPaginate = dynamic(() => import("react-paginate"), { ssr: false });
+
+// The Applications filter in the sidebar is hidden for now: set this to
+// true to bring it back. Links that carry ?applications= (the application
+// chips on a product page) still filter the list, shown as a removable chip.
+const SHOW_APPLICATION_FILTERS = false;
 
 const useCategories = () => {
   const [categories, setCategories] = useState([]);
@@ -36,10 +42,13 @@ const useCategories = () => {
   return categories;
 };
 
-const useApplications = () => {
+const useApplications = (enabled) => {
   const [applications, setApplications] = useState([]);
 
   useEffect(() => {
+    if (!enabled) {
+      return;
+    }
     const fetchApplications = async () => {
       axios
         .get("/applications")
@@ -51,7 +60,7 @@ const useApplications = () => {
         });
     };
     fetchApplications();
-  }, []);
+  }, [enabled]);
 
   return applications;
 };
@@ -123,7 +132,7 @@ const Products = () => {
   const [filterOpen, setFilterOpen] = useState(false);
 
   const categories = useCategories();
-  const applications = useApplications();
+  const applications = useApplications(SHOW_APPLICATION_FILTERS);
   const { products, pageInfo, loading } = useProducts(
     page,
     selectedCategories,
@@ -331,55 +340,32 @@ const Products = () => {
               </div>
 
               <div className={styles.FilterScroll}>
-                <div className={styles.Filter}>
-                  <h4>Categories</h4>
-                  <ul className={styles.CategoryList}>
-                    <li>
-                      <button
-                        type="button"
-                        className={selectedCategories === "" ? styles.Active : ""}
-                        onClick={() => {
-                          clearSelectedCategories();
-                          setFilterOpen(false);
-                        }}
-                      >
-                        All ingredients
-                      </button>
-                    </li>
-                    {categories.map((item) => (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          className={
-                            selectedCategories === item.name ? styles.Active : ""
-                          }
-                          onClick={() => {
-                            handleCategoryFilter(item.name);
-                            setFilterOpen(false);
-                          }}
-                        >
-                          {item.name}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <CategoryMenu
+                  categories={categories}
+                  active={selectedCategories}
+                  onSelect={(value) => {
+                    handleCategoryFilter(value);
+                    setFilterOpen(false);
+                  }}
+                />
 
-                <div className={styles.Filter}>
-                  <h4>Applications</h4>
-                  <ul className={styles.AppList}>
-                    {applications.map((item) => (
-                      <li key={item.id}>
-                        <Checkbox
-                          checked={selectedApplications.includes(item.name)}
-                          name={String(item.id)}
-                          change={() => handleApplicationFilter(item.name)}
-                          label={item.name}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {SHOW_APPLICATION_FILTERS ? (
+                  <div className={styles.Filter}>
+                    <h4>Applications</h4>
+                    <ul className={styles.AppList}>
+                      {applications.map((item) => (
+                        <li key={item.id}>
+                          <Checkbox
+                            checked={selectedApplications.includes(item.name)}
+                            name={String(item.id)}
+                            change={() => handleApplicationFilter(item.name)}
+                            label={item.name}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <div className={styles.FilterCta}>
                   <p>Cannot find the ingredient you need?</p>

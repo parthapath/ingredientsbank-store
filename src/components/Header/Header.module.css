@@ -45,7 +45,7 @@
   flex: none;
   width: 14px;
   height: 14px;
-  color: var(--accent-500);
+  color: var(--brand-200);
 }
 
 .TopBarRight {
@@ -84,7 +84,7 @@
 
 .Scrolled .NavBar {
   height: 64px;
-  box-shadow: 0 8px 28px -18px rgba(10, 10, 95, 0.4);
+  box-shadow: 0 8px 28px -18px rgba(11, 52, 157, 0.4);
 }
 
 .Logo {
@@ -344,8 +344,11 @@
   gap: clamp(8px, 1vw, 14px);
 }
 
+/* Search sits between the logo and the main menu and takes the free space */
 .SearchSlot {
-  min-width: 0;
+  flex: 1 1 auto;
+  min-width: 220px;
+  max-width: 560px;
 }
 
 /* Auth block — lives in the dark utility bar */
@@ -695,6 +698,7 @@
     order: 4;
     flex: 1 0 100%;
     min-width: 0;
+    max-width: none;
   }
 }
 

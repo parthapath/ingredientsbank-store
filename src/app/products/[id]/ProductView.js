@@ -4,13 +4,10 @@ import { Suspense } from "react";
 import {
   LuAlertTriangle,
   LuAtom,
-  LuAward,
-  LuBadgeCheck,
   LuChevronRight,
   LuDownload,
   LuEye,
   LuFileText,
-  LuFlaskConical,
   LuFolderOpen,
   LuGauge,
   LuGlobe,
@@ -20,7 +17,6 @@ import {
   LuLayers,
   LuLock,
   LuPackage,
-  LuShieldCheck,
   LuTags,
 } from "react-icons/lu";
 
@@ -32,6 +28,7 @@ import Purchase from "@/components/Purchase/Purchase";
 import ProductActions from "@/components/ProductActions/ProductActions";
 import SignInTrigger from "@/components/SignInTrigger/SignInTrigger";
 import ErrorBoundary from "@/components/ErrorBoundary/ErrorBoundary";
+import CategoryMenu from "@/components/CategoryMenu/CategoryMenu";
 
 /*
  * The product details page (approved design: mockups/product-details.html).
@@ -157,40 +154,18 @@ const TechnicalDossier = async ({ productId, isAuthenticated }) => {
   );
 };
 
-const CompanyCertifications = async ({ productId, isAuthenticated }) => {
-  const certificates = await fetchList(`/products/${productId}/certificates`);
-  if (!certificates.length) {
-    return null;
-  }
-  return (
-    <section className={cx(styles.Card, styles.CertsCard)} aria-labelledby="certs-title">
-      <h2 className={styles.CardTitle} id="certs-title">
-        Company Certifications
-      </h2>
-      <FileList
-        items={certificates}
-        type="certificates"
-        productId={productId}
-        isAuthenticated={isAuthenticated}
-        icon={<LuBadgeCheck aria-hidden="true" />}
-        className={styles.CertList}
-      />
-      {!isAuthenticated ? (
-        <p className={styles.Note}>
-          <LuLock aria-hidden="true" />
-          Sign in to download certificates
-        </p>
-      ) : null}
-    </section>
-  );
-};
 
-const ProductView = ({ product, isAuthenticated }) => {
+const ProductView = ({ product, categories = [], isAuthenticated }) => {
+  const hasMenu = categories.length > 0;
   const name = clean(product.name);
   const code = clean(product.code);
   const category = product.categories && product.categories[0]
     ? product.categories[0].category
     : null;
+  // Every category the product is in, highlighted in the categories menu
+  const productCategories = (product.categories || [])
+    .map((item) => item.category)
+    .filter(Boolean);
   const image = product.images && product.images[0] ? product.images[0].url : null;
   const packSizes = product.pack_sizes || [];
   const applications = (product.applications || [])
@@ -201,231 +176,224 @@ const ProductView = ({ product, isAuthenticated }) => {
   return (
     <div className={cx("page-wrapper", styles.ProductDetailsPage)}>
       <div className="container">
-        <nav className={cx(styles.Crumbs, styles.Reveal)} aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <LuChevronRight aria-hidden="true" />
-          {category ? (
-            <>
-              <Link
-                className={styles.Cat}
-                href={`/products?categories=${encodeURIComponent(category)}`}
-              >
-                {category}
-              </Link>
+        <div className={cx(styles.Layout, hasMenu && styles.WithMenu)}>
+          <div className={styles.Main}>
+            <nav className={cx(styles.Crumbs, styles.Reveal)} aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
               <LuChevronRight aria-hidden="true" />
-            </>
-          ) : (
-            <>
-              <Link className={styles.Cat} href="/products?categories=">
-                Ingredients
-              </Link>
-              <LuChevronRight aria-hidden="true" />
-            </>
-          )}
-          <span aria-current="page">{name}</span>
-        </nav>
-
-        <h1 className={cx(styles.Title, styles.Reveal)}>{name}</h1>
-
-        <div className={cx(styles.TopGrid, styles.Reveal, styles.D2)}>
-          {/* ---------------- Product image ---------------- */}
-          <figure className={cx(styles.Card, styles.MediaCard)}>
-            <div className={styles.Media}>
-              {image ? (
-                <Image
-                  src={image}
-                  alt={name}
-                  fill
-                  priority
-                  sizes="(max-width: 860px) 100vw, 42vw"
-                  className={styles.MediaImage}
-                />
+              {category ? (
+                <>
+                  <Link
+                    className={styles.Cat}
+                    href={`/products?categories=${encodeURIComponent(category)}`}
+                  >
+                    {category}
+                  </Link>
+                  <LuChevronRight aria-hidden="true" />
+                </>
               ) : (
-                <div className={styles.NoImage}>
-                  <LuImageOff aria-hidden="true" />
-                  <span>Image coming soon</span>
-                </div>
+                <>
+                  <Link className={styles.Cat} href="/products?categories=">
+                    Ingredients
+                  </Link>
+                  <LuChevronRight aria-hidden="true" />
+                </>
               )}
-            </div>
-            <ul className={styles.Assurances}>
-              <li>
-                <LuShieldCheck aria-hidden="true" />
-                High Purity
-              </li>
-              <li>
-                <LuAward aria-hidden="true" />
-                Quality Assured
-              </li>
-              <li>
-                <LuFlaskConical aria-hidden="true" />
-                Consistent Quality
-              </li>
-            </ul>
-          </figure>
+              <span aria-current="page">{name}</span>
+            </nav>
 
-          {/* ---------------- Specification ---------------- */}
-          <div className={styles.SpecCol}>
-            <section className={cx(styles.Card, styles.SpecCard)} aria-labelledby="spec-title">
-              <h2 className={styles.CardTitle} id="spec-title">
-                Nutritional Raw Material
-              </h2>
-              <table className={styles.SpecTable}>
-                <tbody>
-                  {code ? (
-                    <SpecRow icon={<LuHash aria-hidden="true" />} label="Product Code">
-                      <span className={styles.Code}>{code}</span>
-                    </SpecRow>
-                  ) : null}
-                  {clean(product.alternate_name) ? (
-                    <SpecRow icon={<LuTags aria-hidden="true" />} label="Alternate Name">
-                      {clean(product.alternate_name)}
-                    </SpecRow>
-                  ) : null}
-                  {clean(product.appearance) ? (
-                    <SpecRow icon={<LuEye aria-hidden="true" />} label="Appearance">
-                      {clean(product.appearance)}
-                    </SpecRow>
-                  ) : null}
-                  {clean(product.assay) ? (
-                    <SpecRow
-                      icon={<LuGauge aria-hidden="true" />}
-                      label="Assay / Standardization"
-                    >
-                      {clean(product.assay)}
-                    </SpecRow>
-                  ) : null}
-                  {hasText(product.highlights) ? (
-                    <SpecRow
-                      icon={<LuAtom aria-hidden="true" />}
-                      label="Active Constituents / Principles"
-                    >
-                      <div className={styles.Rich}>
-                        <HtmlContent html={tidyHtml(product.highlights)} />
-                      </div>
-                    </SpecRow>
-                  ) : null}
-                  {packSizes.length ? (
-                    <SpecRow icon={<LuPackage aria-hidden="true" />} label="Pack Size">
-                      <span className={styles.Chips}>
-                        {packSizes.map((size) => (
-                          <span key={size.id} className={styles.Chip}>
-                            {size.name}
-                          </span>
-                        ))}
-                        <span className={styles.Muted}>Net weight</span>
-                      </span>
-                    </SpecRow>
-                  ) : null}
-                  <SpecRow icon={<LuGlobe aria-hidden="true" />} label="Country of Origin">
-                    <span className={styles.Origin}>
-                      <IndiaFlag />
-                      India
-                    </span>
-                  </SpecRow>
-                  {applications.length ? (
-                    <SpecRow icon={<LuLayers aria-hidden="true" />} label="Applications">
-                      <span className={styles.Chips}>
-                        {applications.map((application) => (
-                          <Link
-                            key={application}
-                            className={styles.Chip}
-                            href={`/products?applications=${encodeURIComponent(application)}`}
-                          >
-                            {application}
-                          </Link>
-                        ))}
-                      </span>
-                    </SpecRow>
-                  ) : null}
-                  {showBenefits ? (
-                    <SpecRow
-                      icon={<LuHeart aria-hidden="true" />}
-                      label={
-                        <span>
-                          Benefits
-                          <sup>
-                            <a href="#disclaimer" aria-label="See the disclaimer">
-                              *
-                            </a>
-                          </sup>
-                        </span>
+            <h1 className={cx(styles.Title, styles.Reveal)}>{name}</h1>
+
+            <div className={cx(styles.TopGrid, styles.Reveal, styles.D2)}>
+              {/* ---------------- Product image ---------------- */}
+              <figure className={cx(styles.Card, styles.MediaCard)}>
+                <div className={styles.Media}>
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={name}
+                      fill
+                      priority
+                      sizes={
+                        hasMenu
+                          ? "(max-width: 860px) 100vw, (min-width: 1280px) 400px, 42vw"
+                          : "(max-width: 860px) 100vw, 42vw"
                       }
-                    >
-                      <div className={cx(styles.Rich, styles.Ticks)}>
-                        <HtmlContent html={tidyHtml(product.benefits)} />
-                      </div>
-                    </SpecRow>
-                  ) : null}
-                </tbody>
-              </table>
-            </section>
+                      className={styles.MediaImage}
+                    />
+                  ) : (
+                    <div className={styles.NoImage}>
+                      <LuImageOff aria-hidden="true" />
+                      <span>Image coming soon</span>
+                    </div>
+                  )}
+                </div>
+              </figure>
 
-            {/* Prices and ordering are for signed-in customers */}
-            {isAuthenticated ? (
-              <section className={cx(styles.Card, styles.BuyCard)} aria-labelledby="buy-title">
-                <h2 className={styles.CardTitle} id="buy-title">
-                  Buy online
-                </h2>
-                <Purchase id={product.id} name={name} alternateName={product.alternate_name} />
-              </section>
-            ) : null}
+              {/* ---------------- Specification ---------------- */}
+              <div className={styles.SpecCol}>
+                <section className={cx(styles.Card, styles.SpecCard)} aria-labelledby="spec-title">
+                  <h2 className={styles.CardTitle} id="spec-title">
+                    Nutritional Raw Material
+                  </h2>
+                  <table className={styles.SpecTable}>
+                    <tbody>
+                      {code ? (
+                        <SpecRow icon={<LuHash aria-hidden="true" />} label="Product Code">
+                          <span className={styles.Code}>{code}</span>
+                        </SpecRow>
+                      ) : null}
+                      {clean(product.alternate_name) ? (
+                        <SpecRow icon={<LuTags aria-hidden="true" />} label="Alternate Name">
+                          {clean(product.alternate_name)}
+                        </SpecRow>
+                      ) : null}
+                      {clean(product.appearance) ? (
+                        <SpecRow icon={<LuEye aria-hidden="true" />} label="Appearance">
+                          {clean(product.appearance)}
+                        </SpecRow>
+                      ) : null}
+                      {clean(product.assay) ? (
+                        <SpecRow
+                          icon={<LuGauge aria-hidden="true" />}
+                          label="Assay / Standardization"
+                        >
+                          {clean(product.assay)}
+                        </SpecRow>
+                      ) : null}
+                      {hasText(product.highlights) ? (
+                        <SpecRow
+                          icon={<LuAtom aria-hidden="true" />}
+                          label="Active Constituents / Principles"
+                        >
+                          <div className={styles.Rich}>
+                            <HtmlContent html={tidyHtml(product.highlights)} />
+                          </div>
+                        </SpecRow>
+                      ) : null}
+                      {packSizes.length ? (
+                        <SpecRow icon={<LuPackage aria-hidden="true" />} label="Pack Size">
+                          <span className={styles.Chips}>
+                            {packSizes.map((size) => (
+                              <span key={size.id} className={styles.Chip}>
+                                {size.name}
+                              </span>
+                            ))}
+                            <span className={styles.Muted}>Net weight</span>
+                          </span>
+                        </SpecRow>
+                      ) : null}
+                      <SpecRow icon={<LuGlobe aria-hidden="true" />} label="Country of Origin">
+                        <span className={styles.Origin}>
+                          <IndiaFlag />
+                          India
+                        </span>
+                      </SpecRow>
+                      {applications.length ? (
+                        <SpecRow icon={<LuLayers aria-hidden="true" />} label="Applications">
+                          <span className={styles.Chips}>
+                            {applications.map((application) => (
+                              <Link
+                                key={application}
+                                className={styles.Chip}
+                                href={`/products?applications=${encodeURIComponent(application)}`}
+                              >
+                                {application}
+                              </Link>
+                            ))}
+                          </span>
+                        </SpecRow>
+                      ) : null}
+                      {showBenefits ? (
+                        <SpecRow
+                          icon={<LuHeart aria-hidden="true" />}
+                          label={
+                            <span>
+                              Benefits
+                              <sup>
+                                <a href="#disclaimer" aria-label="See the disclaimer">
+                                  *
+                                </a>
+                              </sup>
+                            </span>
+                          }
+                        >
+                          <div className={cx(styles.Rich, styles.Ticks)}>
+                            <HtmlContent html={tidyHtml(product.benefits)} />
+                          </div>
+                        </SpecRow>
+                      ) : null}
+                    </tbody>
+                  </table>
+                </section>
 
-            <ProductActions
-              product={{
-                id: product.id,
-                name,
-                code: code || null,
-                pack_sizes: packSizes,
-              }}
-              isAuthenticated={isAuthenticated}
-            />
+                {/* Prices and ordering are for signed-in customers */}
+                {isAuthenticated ? (
+                  <section className={cx(styles.Card, styles.BuyCard)} aria-labelledby="buy-title">
+                    <h2 className={styles.CardTitle} id="buy-title">
+                      Buy online
+                    </h2>
+                    <Purchase id={product.id} name={name} alternateName={product.alternate_name} />
+                  </section>
+                ) : null}
 
-            {/* The asterisk on Benefits points here */}
-            {showBenefits ? (
-              <p className={styles.Disclaimer} id="disclaimer">
-                <LuAlertTriangle aria-hidden="true" />
-                <span>
-                  <strong>Disclaimer*:</strong> These statements have not been
-                  evaluated by the U.S. Food and Drug Administration (FDA). This
-                  ingredient is not intended to diagnose, treat, cure, or prevent
-                  any disease.
-                </span>
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        <div className={cx(styles.BottomGrid, styles.Reveal, styles.D3)}>
-          {/* ---------------- General Information (the Description field) ---------------- */}
-          {hasText(product.description) ? (
-            <section className={cx(styles.Card, styles.InfoCard)} aria-labelledby="info-title">
-              <h2 className={styles.CardTitle} id="info-title">
-                General Information
-              </h2>
-              <div className={styles.Prose}>
-                <HtmlContent html={tidyHtml(product.description)} />
-              </div>
-            </section>
-          ) : (
-            <div />
-          )}
-
-          {/* ---------------- Technical Dossier + Company Certifications ---------------- */}
-          <div className={styles.SideStack}>
-            <ErrorBoundary>
-              <Suspense>
-                <TechnicalDossier productId={product.id} isAuthenticated={isAuthenticated} />
-              </Suspense>
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <Suspense>
-                <CompanyCertifications
-                  productId={product.id}
+                <ProductActions
+                  product={{
+                    id: product.id,
+                    name,
+                    code: code || null,
+                    pack_sizes: packSizes,
+                  }}
                   isAuthenticated={isAuthenticated}
                 />
-              </Suspense>
-            </ErrorBoundary>
+              </div>
+            </div>
+
+            {/* Full width, above General Information and Technical Dossier.
+                Shown on every product; the asterisk on Benefits points here. */}
+            <p className={cx(styles.Disclaimer, styles.Reveal, styles.D3)} id="disclaimer">
+              <LuAlertTriangle aria-hidden="true" />
+              <span>
+                <strong>Disclaimer{showBenefits ? "*" : ""}:</strong> These statements
+                have not been evaluated by the U.S. Food and Drug Administration (FDA).
+                This ingredient is not intended to diagnose, treat, cure, or prevent any
+                disease.
+              </span>
+            </p>
+
+            <div className={cx(styles.BottomGrid, styles.Reveal, styles.D3)}>
+              {/* ---------------- General Information (the Description field) ---------------- */}
+              {hasText(product.description) ? (
+                <section className={cx(styles.Card, styles.InfoCard)} aria-labelledby="info-title">
+                  <h2 className={styles.CardTitle} id="info-title">
+                    General Information
+                  </h2>
+                  <div className={styles.Prose}>
+                    <HtmlContent html={tidyHtml(product.description)} />
+                  </div>
+                </section>
+              ) : (
+                <div />
+              )}
+
+              {/* ---------------- Technical Dossier ---------------- */}
+              <div className={styles.SideStack}>
+                <ErrorBoundary>
+                  <Suspense>
+                    <TechnicalDossier productId={product.id} isAuthenticated={isAuthenticated} />
+                  </Suspense>
+                </ErrorBoundary>
+              </div>
+            </div>
           </div>
+
+          {/* ---------------- Categories ----------------
+              Left of the product from 1280px, below it on smaller screens */}
+          {hasMenu ? (
+            <div className={cx(styles.Sidebar, styles.Reveal, styles.D2)}>
+              <CategoryMenu categories={categories} active={productCategories} />
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
